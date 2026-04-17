@@ -1,0 +1,14 @@
+node_modules
+data
+.git
+.gitignore
+*.md
+tests
+docs
+coverage
+.env*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+.idea

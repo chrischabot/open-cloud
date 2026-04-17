@@ -1,0 +1,4060 @@
+{
+  "generatedAt": "2026-04-15T15:36:32.751Z",
+  "totalDurationUs": 63843066.890999995,
+  "environment": {
+    "runtime": "bun",
+    "runtimeVersion": "1.2.23",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuCount": 2,
+    "cpuModel": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "totalMemoryBytes": 8186097664
+  },
+  "results": [
+    {
+      "name": "put",
+      "group": "KV",
+      "tag": "small (20B)",
+      "stats": {
+        "count": 5000,
+        "min": 12.02699999998913,
+        "max": 10081.673000000024,
+        "mean": 44.37793700000037,
+        "stddev": 472.01271738881513,
+        "p50": 13.989000000009355,
+        "p90": 22.833699999995368,
+        "p95": 28.610100000031508,
+        "p99": 47.7801900000044,
+        "p999": 9524.713514000028,
+        "opsPerSec": 22533.71985272753,
+        "throughputOpsPerSec": 22484.825598294003
+      },
+      "totalDurationUs": 222372.194,
+      "memBefore": {
+        "rss": 107253760,
+        "heapTotal": 8123392,
+        "heapUsed": 2040044,
+        "external": 2923592,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 111718400,
+        "heapTotal": 13276160,
+        "heapUsed": 2040044,
+        "external": 2923592,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 4464640,
+        "heapTotal": 5152768,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 20,
+      "totalBytes": 100000
+    },
+    {
+      "name": "put",
+      "group": "KV",
+      "tag": "medium (1KB)",
+      "stats": {
+        "count": 3000,
+        "min": 12.515000000007603,
+        "max": 11143.25599999995,
+        "mean": 57.42308200000015,
+        "stddev": 593.8069898091424,
+        "p50": 18.68050000001631,
+        "p90": 29.249599999945982,
+        "p95": 35.597650000050855,
+        "p99": 57.09657000002808,
+        "p999": 10828.552259000073,
+        "opsPerSec": 17414.599933873236,
+        "throughputOpsPerSec": 17392.18595521155
+      },
+      "totalDurationUs": 172491.25600000002,
+      "memBefore": {
+        "rss": 110469120,
+        "heapTotal": 8389632,
+        "heapUsed": 2040044,
+        "external": 3091783,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 110587904,
+        "heapTotal": 10676224,
+        "heapUsed": 2040044,
+        "external": 3091783,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 118784,
+        "heapTotal": 2286592,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 1024,
+      "totalBytes": 3072000
+    },
+    {
+      "name": "put",
+      "group": "KV",
+      "tag": "large (64KB)",
+      "stats": {
+        "count": 1000,
+        "min": 52.970999999843116,
+        "max": 55213.315999999846,
+        "mean": 541.9862549999989,
+        "stddev": 3822.7472245171402,
+        "p50": 64.82249999999112,
+        "p90": 94.08469999998488,
+        "p95": 117.35560000012119,
+        "p99": 14884.927259999953,
+        "p999": 53470.54551499994,
+        "opsPerSec": 1845.0652406305064,
+        "throughputOpsPerSec": 1844.4522816041645
+      },
+      "totalDurationUs": 542166.371,
+      "memBefore": {
+        "rss": 112205824,
+        "heapTotal": 8445952,
+        "heapUsed": 2040044,
+        "external": 3137990,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 98304000,
+        "heapTotal": 8658944,
+        "heapUsed": 2040044,
+        "external": 3137990,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -13901824,
+        "heapTotal": 212992,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 65536,
+      "totalBytes": 65536000
+    },
+    {
+      "name": "put",
+      "group": "KV",
+      "tag": "with metadata",
+      "stats": {
+        "count": 3000,
+        "min": 12.379999999893698,
+        "max": 23176.27500000003,
+        "mean": 71.96896099999998,
+        "stddev": 1030.319835750737,
+        "p50": 13.621499999999287,
+        "p90": 22.77070000002368,
+        "p95": 27.935949999846336,
+        "p99": 47.086220000059924,
+        "p999": 22761.77789800017,
+        "opsPerSec": 13894.878932599851,
+        "throughputOpsPerSec": 13876.132996666276
+      },
+      "totalDurationUs": 216198.56200000003,
+      "memBefore": {
+        "rss": 99389440,
+        "heapTotal": 8345600,
+        "heapUsed": 2040044,
+        "external": 3145850,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 100212736,
+        "heapTotal": 10562560,
+        "heapUsed": 2040044,
+        "external": 3145850,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 823296,
+        "heapTotal": 2216960,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "put",
+      "group": "KV",
+      "tag": "with TTL",
+      "stats": {
+        "count": 3000,
+        "min": 14.483999999811203,
+        "max": 24716.549999999872,
+        "mean": 103.97435933333486,
+        "stddev": 1335.4743203063408,
+        "p50": 15.818999999964944,
+        "p90": 24.989099999720565,
+        "p95": 29.404350000004335,
+        "p99": 53.877599999979886,
+        "p999": 24224.924135000107,
+        "opsPerSec": 9617.755823760997,
+        "throughputOpsPerSec": 9612.368149509137
+      },
+      "totalDurationUs": 312097.90899999987,
+      "memBefore": {
+        "rss": 99835904,
+        "heapTotal": 8510464,
+        "heapUsed": 2040044,
+        "external": 3153702,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 98140160,
+        "heapTotal": 10498048,
+        "heapUsed": 2040044,
+        "external": 3153702,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -1695744,
+        "heapTotal": 1987584,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "KV",
+      "tag": "text (hot)",
+      "stats": {
+        "count": 10000,
+        "min": 7.86999999991167,
+        "max": 118.8400000000911,
+        "mean": 10.620356699999416,
+        "stddev": 4.026998709545077,
+        "p50": 8.397500000000946,
+        "p90": 14.28910000013275,
+        "p95": 15.435050000246518,
+        "p99": 22.65193000022011,
+        "p999": 45.44981800008404,
+        "opsPerSec": 94158.796003533,
+        "throughputOpsPerSec": 93619.62151178549
+      },
+      "totalDurationUs": 106815.21500000008,
+      "memBefore": {
+        "rss": 99504128,
+        "heapTotal": 8608768,
+        "heapUsed": 2040044,
+        "external": 3197381,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 102367232,
+        "heapTotal": 14130176,
+        "heapUsed": 2040044,
+        "external": 3197381,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 2863104,
+        "heapTotal": 5521408,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "KV",
+      "tag": "as JSON",
+      "stats": {
+        "count": 10000,
+        "min": 8.621000000403,
+        "max": 118.56900000020687,
+        "mean": 11.362302700000102,
+        "stddev": 3.8051119285083055,
+        "p50": 9.237999999868407,
+        "p90": 15.23220000017318,
+        "p95": 16.505100000040326,
+        "p99": 22.318349999818572,
+        "p999": 40.28222199993347,
+        "opsPerSec": 88010.32910344758,
+        "throughputOpsPerSec": 87509.01944524782
+      },
+      "totalDurationUs": 114273.93500000017,
+      "memBefore": {
+        "rss": 104058880,
+        "heapTotal": 8576000,
+        "heapUsed": 2040044,
+        "external": 3189883,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 106749952,
+        "heapTotal": 16980992,
+        "heapUsed": 2040044,
+        "external": 3189883,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 2691072,
+        "heapTotal": 8404992,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "KV",
+      "tag": "as ArrayBuffer",
+      "stats": {
+        "count": 5000,
+        "min": 15.705999999681808,
+        "max": 5691.523999999845,
+        "mean": 41.395422799997846,
+        "stddev": 210.3420821073023,
+        "p50": 20.403000000214888,
+        "p90": 29.473000000189135,
+        "p95": 41.25579999999903,
+        "p99": 537.8724800002359,
+        "p999": 3169.789412999917,
+        "opsPerSec": 24157.260208006668,
+        "throughputOpsPerSec": 24122.307548238125
+      },
+      "totalDurationUs": 207277.01900000012,
+      "memBefore": {
+        "rss": 120147968,
+        "heapTotal": 8643584,
+        "heapUsed": 17903501,
+        "external": 3235254,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 123645952,
+        "heapTotal": 8672256,
+        "heapUsed": 25392673,
+        "external": 17289537,
+        "arrayBuffers": 14114556
+      },
+      "memDelta": {
+        "rss": 3497984,
+        "heapTotal": 28672,
+        "heapUsed": 7489172,
+        "external": 14054283,
+        "arrayBuffers": 14048672
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "KV",
+      "tag": "miss",
+      "stats": {
+        "count": 10000,
+        "min": 7.095999999819469,
+        "max": 88.18699999983437,
+        "mean": 9.078979600001174,
+        "stddev": 2.901307487149314,
+        "p50": 7.391500000039741,
+        "p90": 12.358099999937622,
+        "p95": 12.853999999629195,
+        "p99": 17.022929999666346,
+        "p999": 32.559041000219175,
+        "opsPerSec": 110144.53650715006,
+        "throughputOpsPerSec": 109397.94656116003
+      },
+      "totalDurationUs": 91409.3939999998,
+      "memBefore": {
+        "rss": 123965440,
+        "heapTotal": 8477696,
+        "heapUsed": 25392673,
+        "external": 3234913,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 124121088,
+        "heapTotal": 12966912,
+        "heapUsed": 25392673,
+        "external": 3234913,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 155648,
+        "heapTotal": 4489216,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "getWithMetadata",
+      "group": "KV",
+      "stats": {
+        "count": 10000,
+        "min": 8.76200000038807,
+        "max": 82.57200000025477,
+        "mean": 11.212217999999702,
+        "stddev": 3.531796923843233,
+        "p50": 9.202000000186672,
+        "p90": 15.113199999905191,
+        "p95": 16.07030000011491,
+        "p99": 21.90926000004766,
+        "p999": 37.77013699990951,
+        "opsPerSec": 89188.4192761884,
+        "throughputOpsPerSec": 88718.55399687136
+      },
+      "totalDurationUs": 112715.99399999969,
+      "memBefore": {
+        "rss": 125464576,
+        "heapTotal": 8691712,
+        "heapUsed": 25392673,
+        "external": 3268735,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 128679936,
+        "heapTotal": 15900672,
+        "heapUsed": 25392673,
+        "external": 3268735,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 3215360,
+        "heapTotal": 7208960,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "delete",
+      "group": "KV",
+      "stats": {
+        "count": 5000,
+        "min": 4.5679999998355925,
+        "max": 10399.437999999918,
+        "mean": 31.886845199994767,
+        "stddev": 391.6238410202736,
+        "p50": 10.809999999992215,
+        "p90": 15.599400000292007,
+        "p95": 17.6766000001635,
+        "p99": 31.052860000049865,
+        "p999": 8507.924028000258,
+        "opsPerSec": 31360.894868337873,
+        "throughputOpsPerSec": 31306.617626645068
+      },
+      "totalDurationUs": 159710.642,
+      "memBefore": {
+        "rss": 128159744,
+        "heapTotal": 8773632,
+        "heapUsed": 25392673,
+        "external": 3295491,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 99385344,
+        "heapTotal": 10362880,
+        "heapUsed": 25392673,
+        "external": 3295491,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -28774400,
+        "heapTotal": 1589248,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "list",
+      "group": "KV",
+      "tag": "100 keys",
+      "stats": {
+        "count": 1000,
+        "min": 74.11999999976615,
+        "max": 1025.4420000001119,
+        "mean": 100.48556400000047,
+        "stddev": 50.676157903612925,
+        "p50": 87.76999999986401,
+        "p90": 158.35770000003322,
+        "p95": 166.69469999983448,
+        "p99": 206.52555999983625,
+        "p999": 979.4050829999304,
+        "opsPerSec": 9951.678233104163,
+        "throughputOpsPerSec": 9943.577753368694
+      },
+      "totalDurationUs": 100567.4240000003,
+      "memBefore": {
+        "rss": 102977536,
+        "heapTotal": 8774656,
+        "heapUsed": 25392673,
+        "external": 3341932,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 127655936,
+        "heapTotal": 32580608,
+        "heapUsed": 9080512,
+        "external": 3490912,
+        "arrayBuffers": 120236
+      },
+      "memDelta": {
+        "rss": 24678400,
+        "heapTotal": 23805952,
+        "heapUsed": -16312161,
+        "external": 148980,
+        "arrayBuffers": 120000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "list",
+      "group": "KV",
+      "tag": "with prefix",
+      "stats": {
+        "count": 2000,
+        "min": 61.749999999847205,
+        "max": 466.21700000014243,
+        "mean": 70.61054649999285,
+        "stddev": 19.256345454730845,
+        "p50": 64.64150000010704,
+        "p90": 81.297400000085,
+        "p95": 116.70700000013312,
+        "p99": 133.1613999999308,
+        "p999": 220.00871200010604,
+        "opsPerSec": 14162.190346453433,
+        "throughputOpsPerSec": 14149.651339502527
+      },
+      "totalDurationUs": 141346.2390000004,
+      "memBefore": {
+        "rss": 127442944,
+        "heapTotal": 8692736,
+        "heapUsed": 9080512,
+        "external": 3334445,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 129306624,
+        "heapTotal": 24634368,
+        "heapUsed": 9080512,
+        "external": 3578445,
+        "arrayBuffers": 244236
+      },
+      "memDelta": {
+        "rss": 1863680,
+        "heapTotal": 15941632,
+        "heapUsed": 0,
+        "external": 244000,
+        "arrayBuffers": 244000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "prepare",
+      "group": "D1",
+      "stats": {
+        "count": 50000,
+        "min": 0.17500000012660166,
+        "max": 200.00900000013644,
+        "mean": 0.28271642000174324,
+        "stddev": 1.0067597559316717,
+        "p50": 0.2569999996921979,
+        "p90": 0.3169999999954598,
+        "p95": 0.35599999955593375,
+        "p99": 0.766999999550535,
+        "p999": 2.3240270000441323,
+        "opsPerSec": 3537113.2670463,
+        "throughputOpsPerSec": 2935995.30240756
+      },
+      "totalDurationUs": 17029.999999999745,
+      "memBefore": {
+        "rss": 148852736,
+        "heapTotal": 8830976,
+        "heapUsed": 9313885,
+        "external": 3287333,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 150745088,
+        "heapTotal": 14942208,
+        "heapUsed": 9313885,
+        "external": 3287333,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 1892352,
+        "heapTotal": 6111232,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "prepare + bind",
+      "group": "D1",
+      "stats": {
+        "count": 30000,
+        "min": 0.13499999931809725,
+        "max": 24.623000000246975,
+        "mean": 0.23867493333224654,
+        "stddev": 0.40223192745510516,
+        "p50": 0.15699999948992627,
+        "p90": 0.293000000056054,
+        "p95": 0.35599999955593375,
+        "p99": 1.5800000001036096,
+        "p999": 4.107016999749252,
+        "opsPerSec": 4189799.012567247,
+        "throughputOpsPerSec": 3535054.543535031
+      },
+      "totalDurationUs": 8486.431999999695,
+      "memBefore": {
+        "rss": 153415680,
+        "heapTotal": 8749056,
+        "heapUsed": 9313885,
+        "external": 1706581,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 154763264,
+        "heapTotal": 17530880,
+        "heapUsed": 9313885,
+        "external": 1706581,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 1347584,
+        "heapTotal": 8781824,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "first",
+      "group": "D1",
+      "tag": "by id",
+      "stats": {
+        "count": 10000,
+        "min": 6.804999999985739,
+        "max": 2552.954000000682,
+        "mean": 9.804927999997386,
+        "stddev": 25.72973741800996,
+        "p50": 8.339499999692634,
+        "p90": 13.35300000027928,
+        "p95": 14.549000000442902,
+        "p99": 19.51507999995556,
+        "p999": 45.25898300033683,
+        "opsPerSec": 101989.5301628188,
+        "throughputOpsPerSec": 101229.96636188988
+      },
+      "totalDurationUs": 98784.97799999968,
+      "memBefore": {
+        "rss": 153239552,
+        "heapTotal": 8732672,
+        "heapUsed": 9313885,
+        "external": 1742548,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 154210304,
+        "heapTotal": 18464768,
+        "heapUsed": 9313885,
+        "external": 1742548,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 970752,
+        "heapTotal": 9732096,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "first",
+      "group": "D1",
+      "tag": "single column",
+      "stats": {
+        "count": 10000,
+        "min": 4.995999999664491,
+        "max": 122.01900000036403,
+        "mean": 7.069990199995394,
+        "stddev": 2.8783651602106963,
+        "p50": 5.771499999809748,
+        "p90": 9.873299999981102,
+        "p95": 10.592049999650042,
+        "p99": 13.522250000196442,
+        "p999": 32.474018999638254,
+        "opsPerSec": 141442.91175971524,
+        "throughputOpsPerSec": 140005.56746139692
+      },
+      "totalDurationUs": 71425.73099999936,
+      "memBefore": {
+        "rss": 193712128,
+        "heapTotal": 8930304,
+        "heapUsed": 9313885,
+        "external": 1759279,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 181207040,
+        "heapTotal": 18285568,
+        "heapUsed": 9313885,
+        "external": 1759279,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -12505088,
+        "heapTotal": 9355264,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "all",
+      "group": "D1",
+      "tag": "10 rows",
+      "stats": {
+        "count": 5000,
+        "min": 10.685000001103617,
+        "max": 166.66500000064843,
+        "mean": 14.755747800006793,
+        "stddev": 5.981961337372681,
+        "p50": 12.462499998946441,
+        "p90": 22.167800000897845,
+        "p95": 23.830550000093357,
+        "p99": 30.396369999434736,
+        "p999": 59.11592599968065,
+        "opsPerSec": 67770.20138549262,
+        "throughputOpsPerSec": 67497.70379561448
+      },
+      "totalDurationUs": 74076.59400000011,
+      "memBefore": {
+        "rss": 186925056,
+        "heapTotal": 8881152,
+        "heapUsed": 9313885,
+        "external": 1798107,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 177840128,
+        "heapTotal": 17138688,
+        "heapUsed": 9313885,
+        "external": 1798107,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -9084928,
+        "heapTotal": 8257536,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "all",
+      "group": "D1",
+      "tag": "100 rows",
+      "stats": {
+        "count": 2000,
+        "min": 46.876000000338536,
+        "max": 215.90199999991455,
+        "mean": 59.108893999999964,
+        "stddev": 16.158849152533403,
+        "p50": 53.11549999987619,
+        "p90": 91.25589999966907,
+        "p95": 96.91245000021809,
+        "p99": 109.3326100000013,
+        "p999": 145.59993600087958,
+        "opsPerSec": 16917.92778257703,
+        "throughputOpsPerSec": 16904.019097890294
+      },
+      "totalDurationUs": 118315.05800000014,
+      "memBefore": {
+        "rss": 172986368,
+        "heapTotal": 8930304,
+        "heapUsed": 9313885,
+        "external": 1734730,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 181129216,
+        "heapTotal": 29344768,
+        "heapUsed": 9313885,
+        "external": 1734730,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 8142848,
+        "heapTotal": 20414464,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "all",
+      "group": "D1",
+      "tag": "1000 rows",
+      "stats": {
+        "count": 500,
+        "min": 401.85100000053353,
+        "max": 1317.6579999999376,
+        "mean": 464.6517920000334,
+        "stddev": 101.64306288177336,
+        "p50": 438.566499999979,
+        "p90": 491.2413999998535,
+        "p95": 728.0408000001438,
+        "p99": 842.1407499993795,
+        "p999": 1245.060985000384,
+        "opsPerSec": 2152.1492378101666,
+        "throughputOpsPerSec": 2151.89952302545
+      },
+      "totalDurationUs": 232352.8559999995,
+      "memBefore": {
+        "rss": 161488896,
+        "heapTotal": 8799232,
+        "heapUsed": 7392284,
+        "external": 1760980,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 165126144,
+        "heapTotal": 34980864,
+        "heapUsed": 7413957,
+        "external": 1783461,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 3637248,
+        "heapTotal": 26181632,
+        "heapUsed": 21673,
+        "external": 22481,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "raw",
+      "group": "D1",
+      "tag": "100 rows",
+      "stats": {
+        "count": 2000,
+        "min": 47.00299999967683,
+        "max": 199.93799999974726,
+        "mean": 54.778752999982316,
+        "stddev": 12.516069483946367,
+        "p50": 50.39099999976315,
+        "p90": 69.45180000075202,
+        "p95": 87.85939999934271,
+        "p99": 96.39842000080534,
+        "p999": 151.75172500047813,
+        "opsPerSec": 18255.253090560913,
+        "throughputOpsPerSec": 18215.334397108883
+      },
+      "totalDurationUs": 109797.59999999987,
+      "memBefore": {
+        "rss": 164933632,
+        "heapTotal": 8717312,
+        "heapUsed": 7500912,
+        "external": 1744682,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 159469568,
+        "heapTotal": 32375808,
+        "heapUsed": 7500912,
+        "external": 1744682,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -5464064,
+        "heapTotal": 23658496,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "run",
+      "group": "D1",
+      "tag": "INSERT",
+      "stats": {
+        "count": 5000,
+        "min": 14.436000001296634,
+        "max": 28119.05300000035,
+        "mean": 96.86459359999718,
+        "stddev": 1259.5371293855237,
+        "p50": 16.25549999971554,
+        "p90": 26.09000000065862,
+        "p95": 30.229899999903868,
+        "p99": 52.30286999938477,
+        "p999": 23223.236747000887,
+        "opsPerSec": 10323.689625225756,
+        "throughputOpsPerSec": 10318.021608009103
+      },
+      "totalDurationUs": 484589.0220000001,
+      "memBefore": {
+        "rss": 162492416,
+        "heapTotal": 8880128,
+        "heapUsed": 7380491,
+        "external": 1765227,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 129134592,
+        "heapTotal": 13844480,
+        "heapUsed": 7380491,
+        "external": 1765227,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -33357824,
+        "heapTotal": 4964352,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "run",
+      "group": "D1",
+      "tag": "UPDATE",
+      "stats": {
+        "count": 5000,
+        "min": 6.174000000100932,
+        "max": 18172.23600000034,
+        "mean": 27.95527980001425,
+        "stddev": 463.1404550242855,
+        "p50": 10.12200000059238,
+        "p90": 16.26009999872622,
+        "p95": 17.155200001252528,
+        "p99": 27.01355000079276,
+        "p999": 2720.1604619999976,
+        "opsPerSec": 35771.41803458144,
+        "throughputOpsPerSec": 35692.74106588224
+      },
+      "totalDurationUs": 140084.50599999924,
+      "memBefore": {
+        "rss": 165212160,
+        "heapTotal": 8930304,
+        "heapUsed": 7380491,
+        "external": 1814343,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 165208064,
+        "heapTotal": 13698048,
+        "heapUsed": 7380491,
+        "external": 1814343,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -4096,
+        "heapTotal": 4767744,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "run",
+      "group": "D1",
+      "tag": "DELETE",
+      "stats": {
+        "count": 5000,
+        "min": 4.979999997885898,
+        "max": 24742.104999997537,
+        "mean": 59.60173280000454,
+        "stddev": 960.0398325716998,
+        "p50": 11.290000002190936,
+        "p90": 12.869099998715683,
+        "p95": 15.826899999046875,
+        "p99": 28.405970000239968,
+        "p999": 21684.767883000724,
+        "opsPerSec": 16778.035688249718,
+        "throughputOpsPerSec": 16765.5813612875
+      },
+      "totalDurationUs": 298230.0399999985,
+      "memBefore": {
+        "rss": 172310528,
+        "heapTotal": 8848384,
+        "heapUsed": 7380491,
+        "external": 1508057,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 166891520,
+        "heapTotal": 13485056,
+        "heapUsed": 7380491,
+        "external": 1508057,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -5419008,
+        "heapTotal": 4636672,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "batch",
+      "group": "D1",
+      "tag": "5 statements",
+      "stats": {
+        "count": 1000,
+        "min": 35.94800000064424,
+        "max": 17625.78399999984,
+        "mean": 100.95086800003264,
+        "stddev": 764.391185382132,
+        "p50": 41.12650000024587,
+        "p90": 59.63059999921825,
+        "p95": 73.19175000175164,
+        "p99": 123.54797000123585,
+        "p999": 9376.08295900098,
+        "opsPerSec": 9905.808833656354,
+        "throughputOpsPerSec": 9888.296365690101
+      },
+      "totalDurationUs": 101129.65500000064,
+      "memBefore": {
+        "rss": 158339072,
+        "heapTotal": 8979456,
+        "heapUsed": 7380491,
+        "external": 1562944,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 153628672,
+        "heapTotal": 14025728,
+        "heapUsed": 7380491,
+        "external": 1562944,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -4710400,
+        "heapTotal": 5046272,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "batch",
+      "group": "D1",
+      "tag": "50 statements",
+      "stats": {
+        "count": 200,
+        "min": 234.47099999975762,
+        "max": 12794.541999999637,
+        "mean": 358.44330999972954,
+        "stddev": 890.6933464704201,
+        "p50": 268.8754999981029,
+        "p90": 422.20910000105505,
+        "p95": 459.28730000105134,
+        "p99": 534.8010500002297,
+        "p999": 10621.901590999534,
+        "opsPerSec": 2789.841439642867,
+        "throughputOpsPerSec": 2788.2682498081936
+      },
+      "totalDurationUs": 71729.11000000022,
+      "memBefore": {
+        "rss": 176009216,
+        "heapTotal": 8913920,
+        "heapUsed": 7380491,
+        "external": 1662432,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 164007936,
+        "heapTotal": 17499136,
+        "heapUsed": 7380491,
+        "external": 1662432,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": -12001280,
+        "heapTotal": 8585216,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "exec",
+      "group": "D1",
+      "stats": {
+        "count": 5000,
+        "min": 1.4559999981429428,
+        "max": 71.55300000158604,
+        "mean": 2.7539393999810273,
+        "stddev": 1.808123460205966,
+        "p50": 2.53300000258605,
+        "p90": 2.9440999998769257,
+        "p95": 3.8301499978842917,
+        "p99": 6.087300001563569,
+        "p999": 24.518344000972093,
+        "opsPerSec": 363116.19638648885,
+        "throughputOpsPerSec": 352090.7571669968
+      },
+      "totalDurationUs": 14200.883999998041,
+      "memBefore": {
+        "rss": 176824320,
+        "heapTotal": 8864768,
+        "heapUsed": 7380491,
+        "external": 1667012,
+        "arrayBuffers": 236
+      },
+      "memAfter": {
+        "rss": 177360896,
+        "heapTotal": 10159104,
+        "heapUsed": 7380491,
+        "external": 1667012,
+        "arrayBuffers": 236
+      },
+      "memDelta": {
+        "rss": 536576,
+        "heapTotal": 1294336,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "put",
+      "group": "R2",
+      "tag": "small (256B)",
+      "stats": {
+        "count": 2000,
+        "min": 31.76300000268384,
+        "max": 20221.762999997736,
+        "mean": 101.68566999990435,
+        "stddev": 845.276074581998,
+        "p50": 38.744499999666004,
+        "p90": 55.71399999826099,
+        "p95": 62.74514999859093,
+        "p99": 101.73298000103385,
+        "p999": 10446.656860997375,
+        "opsPerSec": 9834.227379344018,
+        "throughputOpsPerSec": 9828.014174551614
+      },
+      "totalDurationUs": 203499.91000000227,
+      "memBefore": {
+        "rss": 111587328,
+        "heapTotal": 8900608,
+        "heapUsed": 7380491,
+        "external": 2917323,
+        "arrayBuffers": 1114940
+      },
+      "memAfter": {
+        "rss": 111247360,
+        "heapTotal": 14576640,
+        "heapUsed": 7380491,
+        "external": 3205323,
+        "arrayBuffers": 1402940
+      },
+      "memDelta": {
+        "rss": -339968,
+        "heapTotal": 5676032,
+        "heapUsed": 0,
+        "external": 288000,
+        "arrayBuffers": 288000
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 256,
+      "totalBytes": 512000
+    },
+    {
+      "name": "put",
+      "group": "R2",
+      "tag": "medium (64KB)",
+      "stats": {
+        "count": 1000,
+        "min": 81.92699999926845,
+        "max": 10082.92900000015,
+        "mean": 141.4089420000746,
+        "stddev": 637.2756218956824,
+        "p50": 87.8725000002305,
+        "p90": 114.12430000054883,
+        "p95": 128.41234999978042,
+        "p99": 167.94674999895506,
+        "p999": 10057.3406139982,
+        "opsPerSec": 7071.6885782192785,
+        "throughputOpsPerSec": 7068.411521957639
+      },
+      "totalDurationUs": 141474.5019999973,
+      "memBefore": {
+        "rss": 118243328,
+        "heapTotal": 9254912,
+        "heapUsed": 7380491,
+        "external": 2947845,
+        "arrayBuffers": 1114940
+      },
+      "memAfter": {
+        "rss": 119537664,
+        "heapTotal": 11486208,
+        "heapUsed": 7380491,
+        "external": 3091845,
+        "arrayBuffers": 1258940
+      },
+      "memDelta": {
+        "rss": 1294336,
+        "heapTotal": 2231296,
+        "heapUsed": 0,
+        "external": 144000,
+        "arrayBuffers": 144000
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 65536,
+      "totalBytes": 65536000
+    },
+    {
+      "name": "put",
+      "group": "R2",
+      "tag": "large (1MB)",
+      "stats": {
+        "count": 200,
+        "min": 831.5879999972822,
+        "max": 11668.75599999912,
+        "mean": 1016.6168449999532,
+        "stddev": 985.9127261667173,
+        "p50": 869.9445000002015,
+        "p90": 1065.818300000683,
+        "p95": 1164.491050001015,
+        "p99": 3694.104409999112,
+        "p999": 11194.304179999632,
+        "opsPerSec": 983.6547612980445,
+        "throughputOpsPerSec": 983.5375872068263
+      },
+      "totalDurationUs": 203347.5920000019,
+      "memBefore": {
+        "rss": 112107520,
+        "heapTotal": 9025536,
+        "heapUsed": 7380491,
+        "external": 2952416,
+        "arrayBuffers": 1114940
+      },
+      "memAfter": {
+        "rss": 104484864,
+        "heapTotal": 9353216,
+        "heapUsed": 7380491,
+        "external": 2981216,
+        "arrayBuffers": 1143740
+      },
+      "memDelta": {
+        "rss": -7622656,
+        "heapTotal": 327680,
+        "heapUsed": 0,
+        "external": 28800,
+        "arrayBuffers": 28800
+      },
+      "warmupIterations": 100,
+      "bytesPerOp": 1048576,
+      "totalBytes": 209715200
+    },
+    {
+      "name": "put",
+      "group": "R2",
+      "tag": "with metadata",
+      "stats": {
+        "count": 2000,
+        "min": 32.48100000200793,
+        "max": 12342.15199999744,
+        "mean": 95.44831750000958,
+        "stddev": 605.1020440546454,
+        "p50": 44.055000000298605,
+        "p90": 75.16540000033277,
+        "p95": 90.98939999730645,
+        "p99": 211.13756999839072,
+        "p999": 9419.300771997829,
+        "opsPerSec": 10476.87404233081,
+        "throughputOpsPerSec": 10469.063730849473
+      },
+      "totalDurationUs": 191039.05099999974,
+      "memBefore": {
+        "rss": 107286528,
+        "heapTotal": 9119744,
+        "heapUsed": 7380491,
+        "external": 2966605,
+        "arrayBuffers": 1115084
+      },
+      "memAfter": {
+        "rss": 109355008,
+        "heapTotal": 14610432,
+        "heapUsed": 7380491,
+        "external": 3254605,
+        "arrayBuffers": 1403084
+      },
+      "memDelta": {
+        "rss": 2068480,
+        "heapTotal": 5490688,
+        "heapUsed": 0,
+        "external": 288000,
+        "arrayBuffers": 288000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "R2",
+      "tag": "small",
+      "stats": {
+        "count": 5000,
+        "min": 28.93699999913224,
+        "max": 5538.867999999638,
+        "mean": 43.819549600000755,
+        "stddev": 94.5162761330101,
+        "p50": 37.30500000165193,
+        "p90": 43.34490000110237,
+        "p95": 51.73644999958926,
+        "p99": 122.46578000067623,
+        "p999": 1023.2048059993036,
+        "opsPerSec": 22820.86441162286,
+        "throughputOpsPerSec": 22788.282864738823
+      },
+      "totalDurationUs": 219411.00299999744,
+      "memBefore": {
+        "rss": 113897472,
+        "heapTotal": 8866816,
+        "heapUsed": 7958194,
+        "external": 3036455,
+        "arrayBuffers": 1115308
+      },
+      "memAfter": {
+        "rss": 101289984,
+        "heapTotal": 9661440,
+        "heapUsed": 10428369,
+        "external": 5630705,
+        "arrayBuffers": 3675308
+      },
+      "memDelta": {
+        "rss": -12607488,
+        "heapTotal": 794624,
+        "heapUsed": 2470175,
+        "external": 2594250,
+        "arrayBuffers": 2560000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "R2",
+      "tag": "medium",
+      "stats": {
+        "count": 2000,
+        "min": 34.802999998646555,
+        "max": 4439.217999999528,
+        "mean": 62.961498499997106,
+        "stddev": 166.78209031035007,
+        "p50": 45.901000001322245,
+        "p90": 63.86480000001029,
+        "p95": 71.9562499991298,
+        "p99": 353.4414700032716,
+        "p999": 2509.875326002795,
+        "opsPerSec": 15882.722359285111,
+        "throughputOpsPerSec": 15859.649712674867
+      },
+      "totalDurationUs": 126106.1899999986,
+      "memBefore": {
+        "rss": 110821376,
+        "heapTotal": 8760320,
+        "heapUsed": 11911586,
+        "external": 3118163,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 128610304,
+        "heapTotal": 9350144,
+        "heapUsed": 40430963,
+        "external": 8382249,
+        "arrayBuffers": 6443804
+      },
+      "memDelta": {
+        "rss": 17788928,
+        "heapTotal": 589824,
+        "heapUsed": 28519377,
+        "external": 5264086,
+        "arrayBuffers": 5263216
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "get",
+      "group": "R2",
+      "tag": "miss",
+      "stats": {
+        "count": 5000,
+        "min": 2.2200000021257438,
+        "max": 2814.8939999991853,
+        "mean": 4.587553600005776,
+        "stddev": 39.78180104409718,
+        "p50": 4.005999999208143,
+        "p90": 4.410999998435727,
+        "p95": 4.907250002179354,
+        "p99": 6.282540002102917,
+        "p999": 29.131254999323627,
+        "opsPerSec": 217981.10435129103,
+        "throughputOpsPerSec": 213129.92894928608
+      },
+      "totalDurationUs": 23459.868000001734,
+      "memBefore": {
+        "rss": 130691072,
+        "heapTotal": 8730624,
+        "heapUsed": 40430963,
+        "external": 3124219,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 132042752,
+        "heapTotal": 10336256,
+        "heapUsed": 40430963,
+        "external": 3124219,
+        "arrayBuffers": 1180588
+      },
+      "memDelta": {
+        "rss": 1351680,
+        "heapTotal": 1605632,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "head",
+      "group": "R2",
+      "stats": {
+        "count": 10000,
+        "min": 6.375000000844011,
+        "max": 1920.334999998886,
+        "mean": 9.381026600006589,
+        "stddev": 19.61495787647573,
+        "p50": 7.848000001104083,
+        "p90": 13.080100000661332,
+        "p95": 14.74224999947182,
+        "p99": 20.318299998943992,
+        "p999": 40.116467997760694,
+        "opsPerSec": 106598.14140163483,
+        "throughputOpsPerSec": 105875.83460199811
+      },
+      "totalDurationUs": 94450.2590000011,
+      "memBefore": {
+        "rss": 134217728,
+        "heapTotal": 9049088,
+        "heapUsed": 40430963,
+        "external": 3143071,
+        "arrayBuffers": 1180732
+      },
+      "memAfter": {
+        "rss": 152838144,
+        "heapTotal": 31403008,
+        "heapUsed": 9542184,
+        "external": 4621848,
+        "arrayBuffers": 2620732
+      },
+      "memDelta": {
+        "rss": 18620416,
+        "heapTotal": 22353920,
+        "heapUsed": -30888779,
+        "external": 1478777,
+        "arrayBuffers": 1440000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "delete",
+      "group": "R2",
+      "stats": {
+        "count": 2000,
+        "min": 7.162999998399755,
+        "max": 10167.869000000792,
+        "mean": 50.76466800000162,
+        "stddev": 525.2665776050267,
+        "p50": 13.644000002386747,
+        "p90": 23.301700000592973,
+        "p95": 27.4471499993524,
+        "p99": 47.756939999962924,
+        "p999": 9334.75634299984,
+        "opsPerSec": 19698.740076463575,
+        "throughputOpsPerSec": 19661.75702435189
+      },
+      "totalDurationUs": 101720.30900000027,
+      "memBefore": {
+        "rss": 152535040,
+        "heapTotal": 9170944,
+        "heapUsed": 9542184,
+        "external": 3187304,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 129437696,
+        "heapTotal": 9629696,
+        "heapUsed": 9542184,
+        "external": 3187304,
+        "arrayBuffers": 1180588
+      },
+      "memDelta": {
+        "rss": -23097344,
+        "heapTotal": 458752,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "list",
+      "group": "R2",
+      "tag": "100 keys",
+      "stats": {
+        "count": 1000,
+        "min": 383.44599999982165,
+        "max": 3179.7289999994973,
+        "mean": 523.9624459999937,
+        "stddev": 253.2015412338867,
+        "p50": 421.7495000011695,
+        "p90": 854.2070999985299,
+        "p95": 892.5311500017415,
+        "p99": 989.8330400008125,
+        "p999": 2967.224717000971,
+        "opsPerSec": 1908.5337272435206,
+        "throughputOpsPerSec": 1908.15279404507
+      },
+      "totalDurationUs": 524067.0470000005,
+      "memBefore": {
+        "rss": 148250624,
+        "heapTotal": 9027584,
+        "heapUsed": 10722995,
+        "external": 3191096,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 152088576,
+        "heapTotal": 33122304,
+        "heapUsed": 23922432,
+        "external": 18010592,
+        "arrayBuffers": 15700588
+      },
+      "memDelta": {
+        "rss": 3837952,
+        "heapTotal": 24094720,
+        "heapUsed": 13199437,
+        "external": 14819496,
+        "arrayBuffers": 14520000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "list",
+      "group": "R2",
+      "tag": "with prefix",
+      "stats": {
+        "count": 1000,
+        "min": 206.81700000204728,
+        "max": 1879.4749999979103,
+        "mean": 246.40228399990883,
+        "stddev": 113.02724479102127,
+        "p50": 225.85249999974621,
+        "p90": 261.8245999987266,
+        "p95": 419.58259999992134,
+        "p99": 471.2530800012973,
+        "p999": 1808.2043420022658,
+        "opsPerSec": 4058.403939146806,
+        "throughputOpsPerSec": 4057.2103498802817
+      },
+      "totalDurationUs": 246474.77300000173,
+      "memBefore": {
+        "rss": 160509952,
+        "heapTotal": 9302016,
+        "heapUsed": 26521622,
+        "external": 3221424,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 157372416,
+        "heapTotal": 31814656,
+        "heapUsed": 14784987,
+        "external": 10593683,
+        "arrayBuffers": 8501588
+      },
+      "memDelta": {
+        "rss": -3137536,
+        "heapTotal": 22512640,
+        "heapUsed": -11736635,
+        "external": 7372259,
+        "arrayBuffers": 7321000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "multipart",
+      "group": "R2",
+      "tag": "5 parts × 64KB",
+      "stats": {
+        "count": 100,
+        "min": 5361.245000000054,
+        "max": 19268.724000001384,
+        "mean": 6422.112780000132,
+        "stddev": 2153.4879448382776,
+        "p50": 6044.098000000304,
+        "p90": 6395.435300001191,
+        "p95": 6936.876050000319,
+        "p99": 18320.18025000038,
+        "p999": 19173.86962500128,
+        "opsPerSec": 155.71199607615415,
+        "throughputOpsPerSec": 155.70709679548017
+      },
+      "totalDurationUs": 642231.4850000002,
+      "memBefore": {
+        "rss": 159940608,
+        "heapTotal": 9335808,
+        "heapUsed": 18662200,
+        "external": 3381480,
+        "arrayBuffers": 1180588
+      },
+      "memAfter": {
+        "rss": 134545408,
+        "heapTotal": 10192896,
+        "heapUsed": 18662200,
+        "external": 9960680,
+        "arrayBuffers": 7759788
+      },
+      "memDelta": {
+        "rss": -25395200,
+        "heapTotal": 857088,
+        "heapUsed": 0,
+        "external": 6579200,
+        "arrayBuffers": 6579200
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.put",
+      "group": "DurableObjects",
+      "tag": "single key",
+      "stats": {
+        "count": 5000,
+        "min": 9.921000000758795,
+        "max": 9793.94499999762,
+        "mean": 33.6366158000259,
+        "stddev": 402.4446810323764,
+        "p50": 10.693000000173924,
+        "p90": 17.454400000497117,
+        "p95": 19.026299998222385,
+        "p99": 31.739560000496667,
+        "p999": 8616.16618399937,
+        "opsPerSec": 29729.50685482545,
+        "throughputOpsPerSec": 29677.88455089274
+      },
+      "totalDurationUs": 168475.61999999743,
+      "memBefore": {
+        "rss": 134774784,
+        "heapTotal": 9028608,
+        "heapUsed": 18662200,
+        "external": 2195268,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 136491008,
+        "heapTotal": 10798080,
+        "heapUsed": 18662200,
+        "external": 2195268,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 1716224,
+        "heapTotal": 1769472,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.put",
+      "group": "DurableObjects",
+      "tag": "batch of 10",
+      "stats": {
+        "count": 1000,
+        "min": 30.622999998740852,
+        "max": 8844.285999999556,
+        "mean": 84.2581900000223,
+        "stddev": 523.2178372880754,
+        "p50": 42.85649999837915,
+        "p90": 67.36809999965772,
+        "p95": 75.13729999918722,
+        "p99": 160.94990999987186,
+        "p999": 8379.056695000585,
+        "opsPerSec": 11868.282477937579,
+        "throughputOpsPerSec": 11859.492527571216
+      },
+      "totalDurationUs": 84320.6399999981,
+      "memBefore": {
+        "rss": 138604544,
+        "heapTotal": 9178112,
+        "heapUsed": 18662200,
+        "external": 2162474,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 142573568,
+        "heapTotal": 13868032,
+        "heapUsed": 18662200,
+        "external": 2162474,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 3969024,
+        "heapTotal": 4689920,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.get",
+      "group": "DurableObjects",
+      "tag": "single key",
+      "stats": {
+        "count": 10000,
+        "min": 2.865999998903135,
+        "max": 1842.5180000012915,
+        "mean": 4.9986361000057515,
+        "stddev": 18.744133630528548,
+        "p50": 4.9075000006268965,
+        "p90": 5.590099997425568,
+        "p95": 6.657100001575598,
+        "p99": 10.26111000304809,
+        "p999": 34.48984199784917,
+        "opsPerSec": 200054.57088561606,
+        "throughputOpsPerSec": 197487.5632207073
+      },
+      "totalDurationUs": 50636.099999999715,
+      "memBefore": {
+        "rss": 143536128,
+        "heapTotal": 9261056,
+        "heapUsed": 18662200,
+        "external": 2191905,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 133804032,
+        "heapTotal": 13684736,
+        "heapUsed": 18662200,
+        "external": 2191905,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -9732096,
+        "heapTotal": 4423680,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.get",
+      "group": "DurableObjects",
+      "tag": "10 keys",
+      "stats": {
+        "count": 5000,
+        "min": 13.476000000082422,
+        "max": 1073.7750000007509,
+        "mean": 20.329497599964817,
+        "stddev": 19.923557563289922,
+        "p50": 17.079999999623396,
+        "p90": 27.802100000553764,
+        "p95": 30.490600000848648,
+        "p99": 39.35279000135794,
+        "p999": 91.53924500286409,
+        "opsPerSec": 49189.607125447634,
+        "throughputOpsPerSec": 49040.40915001851
+      },
+      "totalDurationUs": 101956.73499999975,
+      "memBefore": {
+        "rss": 132534272,
+        "heapTotal": 9310208,
+        "heapUsed": 18662200,
+        "external": 2214984,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 152211456,
+        "heapTotal": 29577216,
+        "heapUsed": 18662200,
+        "external": 2214984,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 19677184,
+        "heapTotal": 20267008,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.list",
+      "group": "DurableObjects",
+      "tag": "100 keys",
+      "stats": {
+        "count": 1000,
+        "min": 65.52599999849917,
+        "max": 974.3479999997362,
+        "mean": 87.15925999993851,
+        "stddev": 37.63271107077292,
+        "p50": 76.7279999981838,
+        "p90": 130.18259999880684,
+        "p95": 140.92500000115248,
+        "p99": 170.02798000012262,
+        "p999": 364.7701880009773,
+        "opsPerSec": 11473.250231825115,
+        "throughputOpsPerSec": 11464.791127728602
+      },
+      "totalDurationUs": 87223.56899999795,
+      "memBefore": {
+        "rss": 155869184,
+        "heapTotal": 9375744,
+        "heapUsed": 7459696,
+        "external": 2253328,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 154378240,
+        "heapTotal": 23777280,
+        "heapUsed": 7356831,
+        "external": 2266639,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -1490944,
+        "heapTotal": 14401536,
+        "heapUsed": -102865,
+        "external": 13311,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.list",
+      "group": "DurableObjects",
+      "tag": "with prefix",
+      "stats": {
+        "count": 2000,
+        "min": 40.48800000236952,
+        "max": 759.5080000028247,
+        "mean": 50.273229000038555,
+        "stddev": 20.031213272871423,
+        "p50": 46.3290000006964,
+        "p90": 58.601399997496685,
+        "p95": 81.78175000048213,
+        "p99": 94.87259999787057,
+        "p999": 142.99692700001637,
+        "opsPerSec": 19891.30238678787,
+        "throughputOpsPerSec": 19867.69782137618
+      },
+      "totalDurationUs": 100665.9159999981,
+      "memBefore": {
+        "rss": 144973824,
+        "heapTotal": 9293824,
+        "heapUsed": 7356831,
+        "external": 2272365,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 160002048,
+        "heapTotal": 34213888,
+        "heapUsed": 7370403,
+        "external": 2285171,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 15028224,
+        "heapTotal": 24920064,
+        "heapUsed": 13572,
+        "external": 12806,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.delete",
+      "group": "DurableObjects",
+      "stats": {
+        "count": 5000,
+        "min": 4.636999998183455,
+        "max": 17116.1460000003,
+        "mean": 38.979833800010965,
+        "stddev": 548.963018348462,
+        "p50": 10.661000000254717,
+        "p90": 16.144100001110928,
+        "p95": 17.4310999998852,
+        "p99": 32.10788999778753,
+        "p999": 8969.474250001154,
+        "opsPerSec": 25654.29101444036,
+        "throughputOpsPerSec": 25617.318586180423
+      },
+      "totalDurationUs": 195180.45900000288,
+      "memBefore": {
+        "rss": 154869760,
+        "heapTotal": 9506816,
+        "heapUsed": 7370403,
+        "external": 2270162,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 132427776,
+        "heapTotal": 11030528,
+        "heapUsed": 7370403,
+        "external": 2270162,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -22441984,
+        "heapTotal": 1523712,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "storage.transaction",
+      "group": "DurableObjects",
+      "tag": "5 ops",
+      "stats": {
+        "count": 2000,
+        "min": 21.385000000009313,
+        "max": 8564.35799999963,
+        "mean": 58.35558300001139,
+        "stddev": 394.51369242251894,
+        "p50": 35.47699999944598,
+        "p90": 50.571500000296524,
+        "p95": 56.12834999956249,
+        "p99": 81.78741000170702,
+        "p999": 7869.137180997687,
+        "opsPerSec": 17136.320958352942,
+        "throughputOpsPerSec": 17116.116047917287
+      },
+      "totalDurationUs": 116848.93899999952,
+      "memBefore": {
+        "rss": 133279744,
+        "heapTotal": 9475072,
+        "heapUsed": 7370403,
+        "external": 2293283,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 134737920,
+        "heapTotal": 13538304,
+        "heapUsed": 7370403,
+        "external": 2293283,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 1458176,
+        "heapTotal": 4063232,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "stub.fetch",
+      "group": "DurableObjects",
+      "tag": "increment",
+      "stats": {
+        "count": 5000,
+        "min": 17.755000000761356,
+        "max": 7830.619000000297,
+        "mean": 40.616870799981555,
+        "stddev": 315.29867447348084,
+        "p50": 21.476499998243526,
+        "p90": 32.961700000669225,
+        "p95": 37.40930000294612,
+        "p99": 56.8321500009916,
+        "p999": 6737.474966001754,
+        "opsPerSec": 24620.3112230018,
+        "throughputOpsPerSec": 24571.059331589757
+      },
+      "totalDurationUs": 203491.42999999822,
+      "memBefore": {
+        "rss": 135548928,
+        "heapTotal": 9556992,
+        "heapUsed": 7370403,
+        "external": 2347593,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 146522112,
+        "heapTotal": 22645760,
+        "heapUsed": 7370403,
+        "external": 2347593,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 10973184,
+        "heapTotal": 13088768,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "send",
+      "group": "Queues",
+      "tag": "small",
+      "stats": {
+        "count": 5000,
+        "min": 13.796999999613035,
+        "max": 9945.895000000746,
+        "mean": 45.08348320000077,
+        "stddev": 436.67480034634247,
+        "p50": 14.842999997199513,
+        "p90": 22.951899999316087,
+        "p95": 26.53244999892196,
+        "p99": 46.1853299969154,
+        "p999": 7708.571048002779,
+        "opsPerSec": 22181.072291237313,
+        "throughputOpsPerSec": 22150.610676166412
+      },
+      "totalDurationUs": 225727.41099999985,
+      "memBefore": {
+        "rss": 146788352,
+        "heapTotal": 9294848,
+        "heapUsed": 7370403,
+        "external": 2451262,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 145985536,
+        "heapTotal": 11580416,
+        "heapUsed": 7370403,
+        "external": 2451262,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -802816,
+        "heapTotal": 2285568,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "send",
+      "group": "Queues",
+      "tag": "medium",
+      "stats": {
+        "count": 3000,
+        "min": 18.539999997301493,
+        "max": 10387.782000001607,
+        "mean": 67.36928866667101,
+        "stddev": 538.3230731760472,
+        "p50": 26.91450000202167,
+        "p90": 41.29959999881976,
+        "p95": 47.871200001463855,
+        "p99": 73.88450999991608,
+        "p999": 9199.249256997784,
+        "opsPerSec": 14843.5588350619,
+        "throughputOpsPerSec": 14825.354287298067
+      },
+      "totalDurationUs": 202356.0409999991,
+      "memBefore": {
+        "rss": 146599936,
+        "heapTotal": 9376768,
+        "heapUsed": 7370403,
+        "external": 2500263,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 156131328,
+        "heapTotal": 21899264,
+        "heapUsed": 7370403,
+        "external": 7419153,
+        "arrayBuffers": 4984774
+      },
+      "memDelta": {
+        "rss": 9531392,
+        "heapTotal": 12522496,
+        "heapUsed": 0,
+        "external": 4918890,
+        "arrayBuffers": 4918890
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "sendBatch",
+      "group": "Queues",
+      "tag": "10 msgs",
+      "stats": {
+        "count": 2000,
+        "min": 41.345000001456356,
+        "max": 10997.753999999986,
+        "mean": 105.2917759999691,
+        "stddev": 604.8975837523539,
+        "p50": 52.94799999865063,
+        "p90": 87.14789999830833,
+        "p95": 100.0432999979239,
+        "p99": 423.32821999974584,
+        "p999": 10072.585366999303,
+        "opsPerSec": 9497.417917998586,
+        "throughputOpsPerSec": 9491.991959960113
+      },
+      "totalDurationUs": 210703.92899999933,
+      "memBefore": {
+        "rss": 156958720,
+        "heapTotal": 9344000,
+        "heapUsed": 7370403,
+        "external": 2528594,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 158277632,
+        "heapTotal": 18499584,
+        "heapUsed": 7370403,
+        "external": 2528594,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 1318912,
+        "heapTotal": 9155584,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "sendBatch",
+      "group": "Queues",
+      "tag": "100 msgs",
+      "stats": {
+        "count": 500,
+        "min": 244.976999998471,
+        "max": 13257.172000001447,
+        "mean": 456.8856759999471,
+        "stddev": 1043.3129707047183,
+        "p50": 314.24650000008114,
+        "p90": 541.4818000022933,
+        "p95": 588.208700000905,
+        "p99": 1765.5301599969303,
+        "p999": 12256.078698999849,
+        "opsPerSec": 2188.73134468789,
+        "throughputOpsPerSec": 2188.409965483275
+      },
+      "totalDurationUs": 228476.38599999846,
+      "memBefore": {
+        "rss": 162791424,
+        "heapTotal": 9458688,
+        "heapUsed": 7370403,
+        "external": 2548283,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 151707648,
+        "heapTotal": 25029632,
+        "heapUsed": 7370403,
+        "external": 2548283,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -11083776,
+        "heapTotal": 15570944,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "produce + consume",
+      "group": "Queues",
+      "tag": "end-to-end",
+      "stats": {
+        "count": 1000,
+        "min": 66.93599999925937,
+        "max": 7372.4809999985155,
+        "mean": 136.44673300001523,
+        "stddev": 532.8686383010117,
+        "p50": 75.54549999986193,
+        "p90": 121.71949999974458,
+        "p95": 132.65829999982088,
+        "p99": 1158.803619999053,
+        "p999": 6592.433827999476,
+        "opsPerSec": 7328.867302377173,
+        "throughputOpsPerSec": 7324.819417381377
+      },
+      "totalDurationUs": 136522.13699999993,
+      "memBefore": {
+        "rss": 153178112,
+        "heapTotal": 9458688,
+        "heapUsed": 7370403,
+        "external": 2623195,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 141148160,
+        "heapTotal": 12883968,
+        "heapUsed": 7370403,
+        "external": 2623195,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -12029952,
+        "heapTotal": 3425280,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "insert",
+      "group": "Vectorize",
+      "tag": "1 vector × 384d",
+      "stats": {
+        "count": 2000,
+        "min": 11.931000000913627,
+        "max": 26740.25299999994,
+        "mean": 87.36285299998053,
+        "stddev": 1072.81269827198,
+        "p50": 25.457000001551933,
+        "p90": 37.572699998781914,
+        "p95": 43.73170000108075,
+        "p99": 65.15098999687325,
+        "p999": 23992.275846000834,
+        "opsPerSec": 11446.51262705698,
+        "throughputOpsPerSec": 11438.54341999875
+      },
+      "totalDurationUs": 174847.43700000035,
+      "memBefore": {
+        "rss": 144936960,
+        "heapTotal": 9991168,
+        "heapUsed": 7370403,
+        "external": 4569330,
+        "arrayBuffers": 1878684
+      },
+      "memAfter": {
+        "rss": 157347840,
+        "heapTotal": 17843200,
+        "heapUsed": 7370403,
+        "external": 7865330,
+        "arrayBuffers": 5174684
+      },
+      "memDelta": {
+        "rss": 12410880,
+        "heapTotal": 7852032,
+        "heapUsed": 0,
+        "external": 3296000,
+        "arrayBuffers": 3296000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "insert",
+      "group": "Vectorize",
+      "tag": "100 vectors × 384d",
+      "stats": {
+        "count": 200,
+        "min": 294.6269999993092,
+        "max": 48457.82699999836,
+        "mean": 1481.4061699999181,
+        "stddev": 6116.220782702367,
+        "p50": 540.6559999992169,
+        "p90": 840.5669000010674,
+        "p95": 1725.7988500021354,
+        "p99": 45105.30251000045,
+        "p999": 48194.81128699913,
+        "opsPerSec": 675.0343155382262,
+        "throughputOpsPerSec": 674.9730857013261
+      },
+      "totalDurationUs": 296308.11099999846,
+      "memBefore": {
+        "rss": 185184256,
+        "heapTotal": 12486656,
+        "heapUsed": 31264432,
+        "external": 21015178,
+        "arrayBuffers": 18193884
+      },
+      "memAfter": {
+        "rss": 194174976,
+        "heapTotal": 30049280,
+        "heapUsed": 42717862,
+        "external": 37547762,
+        "arrayBuffers": 34673884
+      },
+      "memDelta": {
+        "rss": 8990720,
+        "heapTotal": 17562624,
+        "heapUsed": 11453430,
+        "external": 16532584,
+        "arrayBuffers": 16480000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "upsert",
+      "group": "Vectorize",
+      "tag": "1 vector × 384d",
+      "stats": {
+        "count": 2000,
+        "min": 23.595999999088235,
+        "max": 29245.272000000114,
+        "mean": 199.6565054999992,
+        "stddev": 2020.9329408565854,
+        "p50": 31.23599999889848,
+        "p90": 47.39039999840316,
+        "p95": 55.82689999991999,
+        "p99": 1149.3210499995616,
+        "p999": 27964.920407998947,
+        "opsPerSec": 5008.602136432784,
+        "throughputOpsPerSec": 5007.053711951992
+      },
+      "totalDurationUs": 399436.4979999991,
+      "memBefore": {
+        "rss": 199036928,
+        "heapTotal": 10144768,
+        "heapUsed": 42717862,
+        "external": 4477336,
+        "arrayBuffers": 1713884
+      },
+      "memAfter": {
+        "rss": 154640384,
+        "heapTotal": 17332224,
+        "heapUsed": 42717862,
+        "external": 7773336,
+        "arrayBuffers": 5009884
+      },
+      "memDelta": {
+        "rss": -44396544,
+        "heapTotal": 7187456,
+        "heapUsed": 0,
+        "external": 3296000,
+        "arrayBuffers": 3296000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "Vectorize",
+      "tag": "topK=10, 1K vectors, 384d",
+      "stats": {
+        "count": 1000,
+        "min": 656.9939999972121,
+        "max": 2074.7840000003634,
+        "mean": 727.6165609999837,
+        "stddev": 147.9573711768736,
+        "p50": 674.8980000011215,
+        "p90": 815.8075999999711,
+        "p95": 1088.4827500010942,
+        "p99": 1302.3128800030827,
+        "p999": 1559.046253998417,
+        "opsPerSec": 1374.3502465442405,
+        "throughputOpsPerSec": 1374.1545189678056
+      },
+      "totalDurationUs": 727720.1989999994,
+      "memBefore": {
+        "rss": 171847680,
+        "heapTotal": 10156032,
+        "heapUsed": 15875674,
+        "external": 4558839,
+        "arrayBuffers": 1713884
+      },
+      "memAfter": {
+        "rss": 172113920,
+        "heapTotal": 37910528,
+        "heapUsed": 10495863,
+        "external": 4573287,
+        "arrayBuffers": 1713884
+      },
+      "memDelta": {
+        "rss": 266240,
+        "heapTotal": 27754496,
+        "heapUsed": -5379811,
+        "external": 14448,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "Vectorize",
+      "tag": "topK=10, 10K vectors, 384d",
+      "stats": {
+        "count": 200,
+        "min": 7371.726000004855,
+        "max": 12785.864999998012,
+        "mean": 8029.317205000042,
+        "stddev": 893.2651070137729,
+        "p50": 7595.320999997057,
+        "p90": 9424.046899999665,
+        "p95": 9995.540800004346,
+        "p99": 10762.321199998582,
+        "p999": 12527.769362998584,
+        "opsPerSec": 124.54359125048352,
+        "throughputOpsPerSec": 124.53900059762199
+      },
+      "totalDurationUs": 1605922.6350000026,
+      "memBefore": {
+        "rss": 202784768,
+        "heapTotal": 12733440,
+        "heapUsed": 31639822,
+        "external": 19312404,
+        "arrayBuffers": 16545884
+      },
+      "memAfter": {
+        "rss": 172843008,
+        "heapTotal": 40946688,
+        "heapUsed": 31550484,
+        "external": 19314196,
+        "arrayBuffers": 16545884
+      },
+      "memDelta": {
+        "rss": -29941760,
+        "heapTotal": 28213248,
+        "heapUsed": -89338,
+        "external": 1792,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "Vectorize",
+      "tag": "topK=100, 10K vectors, 384d",
+      "stats": {
+        "count": 200,
+        "min": 7305.041999999958,
+        "max": 10588.325999997323,
+        "mean": 7770.437410000159,
+        "stddev": 693.240404584449,
+        "p50": 7432.176500002242,
+        "p90": 9057.042000005458,
+        "p95": 9326.08519999994,
+        "p99": 9653.920399995694,
+        "p999": 10435.918267998319,
+        "opsPerSec": 128.692883969833,
+        "throughputOpsPerSec": 128.68939795869525
+      },
+      "totalDurationUs": 1554129.5800000008,
+      "memBefore": {
+        "rss": 228413440,
+        "heapTotal": 13036544,
+        "heapUsed": 49479418,
+        "external": 19104430,
+        "arrayBuffers": 16545884
+      },
+      "memAfter": {
+        "rss": 174649344,
+        "heapTotal": 40905728,
+        "heapUsed": 31641435,
+        "external": 19107131,
+        "arrayBuffers": 16545884
+      },
+      "memDelta": {
+        "rss": -53764096,
+        "heapTotal": 27869184,
+        "heapUsed": -17837983,
+        "external": 2701,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "Vectorize",
+      "tag": "topK=10, 1K vectors, 128d",
+      "stats": {
+        "count": 2000,
+        "min": 356.8760000052862,
+        "max": 1214.083999999275,
+        "mean": 386.9131365000141,
+        "stddev": 73.91028121129516,
+        "p50": 364.97849999796017,
+        "p90": 405.23780000148696,
+        "p95": 553.2625499945425,
+        "p99": 606.9580699950166,
+        "p999": 1195.915582995927,
+        "opsPerSec": 2584.559441547841,
+        "throughputOpsPerSec": 2583.611630827908
+      },
+      "totalDurationUs": 774110.1550000021,
+      "memBefore": {
+        "rss": 174542848,
+        "heapTotal": 9889792,
+        "heapUsed": 32839953,
+        "external": 3188234,
+        "arrayBuffers": 689884
+      },
+      "memAfter": {
+        "rss": 145563648,
+        "heapTotal": 35383296,
+        "heapUsed": 9161467,
+        "external": 3205515,
+        "arrayBuffers": 689884
+      },
+      "memDelta": {
+        "rss": -28979200,
+        "heapTotal": 25493504,
+        "heapUsed": -23678486,
+        "external": 17281,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "Vectorize",
+      "tag": "with $eq filter",
+      "stats": {
+        "count": 1000,
+        "min": 143.98200000141514,
+        "max": 3346.855999996478,
+        "mean": 205.4056720000881,
+        "stddev": 139.08325429627982,
+        "p50": 153.05050000097253,
+        "p90": 350.4255999956513,
+        "p95": 359.74890000034065,
+        "p99": 457.9250000003942,
+        "p999": 1215.1778119963933,
+        "opsPerSec": 4868.414733939631,
+        "throughputOpsPerSec": 4864.957535731532
+      },
+      "totalDurationUs": 205551.64000000514,
+      "memBefore": {
+        "rss": 155758592,
+        "heapTotal": 10060800,
+        "heapUsed": 11377827,
+        "external": 4201061,
+        "arrayBuffers": 1713884
+      },
+      "memAfter": {
+        "rss": 154783744,
+        "heapTotal": 39076864,
+        "heapUsed": 9813862,
+        "external": 4231734,
+        "arrayBuffers": 1713884
+      },
+      "memDelta": {
+        "rss": -974848,
+        "heapTotal": 29016064,
+        "heapUsed": -1563965,
+        "external": 30673,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "getByIds",
+      "group": "Vectorize",
+      "tag": "10 ids",
+      "stats": {
+        "count": 2000,
+        "min": 70.11499999498483,
+        "max": 2568.116000002192,
+        "mean": 81.9509364999758,
+        "stddev": 68.72142155236155,
+        "p50": 74.56549999915296,
+        "p90": 86.3018000032753,
+        "p95": 103.14174999875831,
+        "p99": 151.1991600038891,
+        "p999": 743.0780259991734,
+        "opsPerSec": 12202.42309250847,
+        "throughputOpsPerSec": 12188.432582683581
+      },
+      "totalDurationUs": 164090.00799999922,
+      "memBefore": {
+        "rss": 161947648,
+        "heapTotal": 10086400,
+        "heapUsed": 12071843,
+        "external": 4291738,
+        "arrayBuffers": 1713884
+      },
+      "memAfter": {
+        "rss": 151617536,
+        "heapTotal": 34514944,
+        "heapUsed": 10537648,
+        "external": 4311648,
+        "arrayBuffers": 1713884
+      },
+      "memDelta": {
+        "rss": -10330112,
+        "heapTotal": 24428544,
+        "heapUsed": -1534195,
+        "external": 19910,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "deleteByIds",
+      "group": "Vectorize",
+      "stats": {
+        "count": 1000,
+        "min": 5.233999996562488,
+        "max": 23384.1190000021,
+        "mean": 105.61605800002872,
+        "stddev": 1264.7453172896276,
+        "p50": 13.226000002759974,
+        "p90": 22.28230000473559,
+        "p95": 25.37539999684668,
+        "p99": 70.5832099984383,
+        "p999": 19584.763158999234,
+        "opsPerSec": 9468.25718490391,
+        "throughputOpsPerSec": 9457.76755430924
+      },
+      "totalDurationUs": 105733.19700000138,
+      "memBefore": {
+        "rss": 167202816,
+        "heapTotal": 11134976,
+        "heapUsed": 14742108,
+        "external": 10771635,
+        "arrayBuffers": 8141084
+      },
+      "memAfter": {
+        "rss": 135520256,
+        "heapTotal": 11298816,
+        "heapUsed": 14742108,
+        "external": 10771635,
+        "arrayBuffers": 8141084
+      },
+      "memDelta": {
+        "rss": -31682560,
+        "heapTotal": 163840,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "put",
+      "group": "Cache",
+      "tag": "small",
+      "stats": {
+        "count": 3000,
+        "min": 80.48199999757344,
+        "max": 9823.753000004217,
+        "mean": 154.13946433339152,
+        "stddev": 397.434369450199,
+        "p50": 126.9319999992149,
+        "p90": 166.3662999984808,
+        "p95": 220.9269000024503,
+        "p99": 334.12041999821656,
+        "p999": 7739.023812001623,
+        "opsPerSec": 6487.6312132308885,
+        "throughputOpsPerSec": 6483.3895710468805
+      },
+      "totalDurationUs": 462720.9220000004,
+      "memBefore": {
+        "rss": 142811136,
+        "heapTotal": 9464832,
+        "heapUsed": 14742108,
+        "external": 2640314,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 134389760,
+        "heapTotal": 15080448,
+        "heapUsed": 14742108,
+        "external": 3069314,
+        "arrayBuffers": 494884
+      },
+      "memDelta": {
+        "rss": -8421376,
+        "heapTotal": 5615616,
+        "heapUsed": 0,
+        "external": 429000,
+        "arrayBuffers": 429000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "put",
+      "group": "Cache",
+      "tag": "medium",
+      "stats": {
+        "count": 2000,
+        "min": 84.59700000094017,
+        "max": 15263.54700000229,
+        "mean": 203.29887350002537,
+        "stddev": 796.1375875969068,
+        "p50": 129.45749999926193,
+        "p90": 205.7117000011204,
+        "p95": 227.3401000038575,
+        "p99": 934.4300299959259,
+        "p999": 12426.491993999814,
+        "opsPerSec": 4918.866409753497,
+        "throughputOpsPerSec": 4916.969339114158
+      },
+      "totalDurationUs": 406754.62100000004,
+      "memBefore": {
+        "rss": 141377536,
+        "heapTotal": 9544704,
+        "heapUsed": 14742108,
+        "external": 2695972,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 131178496,
+        "heapTotal": 12946432,
+        "heapUsed": 14742108,
+        "external": 8301972,
+        "arrayBuffers": 5671884
+      },
+      "memDelta": {
+        "rss": -10199040,
+        "heapTotal": 3401728,
+        "heapUsed": 0,
+        "external": 5606000,
+        "arrayBuffers": 5606000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "match",
+      "group": "Cache",
+      "tag": "small (hit)",
+      "stats": {
+        "count": 5000,
+        "min": 1071.1599999995087,
+        "max": 10081.537999998545,
+        "mean": 1198.2046670000132,
+        "stddev": 297.4550684654641,
+        "p50": 1144.497000001138,
+        "p90": 1260.5575999972648,
+        "p95": 1648.0404499980068,
+        "p99": 1726.0171900008572,
+        "p999": 4293.597831001162,
+        "opsPerSec": 834.5819604456515,
+        "throughputOpsPerSec": 834.4973728842724
+      },
+      "totalDurationUs": 5991630.605999999,
+      "memBefore": {
+        "rss": 132046848,
+        "heapTotal": 9479168,
+        "heapUsed": 13582613,
+        "external": 2597954,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 132390912,
+        "heapTotal": 14769152,
+        "heapUsed": 13582613,
+        "external": 2597954,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 344064,
+        "heapTotal": 5289984,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "match",
+      "group": "Cache",
+      "tag": "medium (hit)",
+      "stats": {
+        "count": 3000,
+        "min": 1077.5290000019595,
+        "max": 18193.905000000086,
+        "mean": 1219.312775999988,
+        "stddev": 480.1717761457004,
+        "p50": 1162.8700000037497,
+        "p90": 1264.6675999989384,
+        "p95": 1657.4204999957146,
+        "p99": 1753.3983799999255,
+        "p999": 2555.121704003017,
+        "opsPerSec": 820.1341113479892,
+        "throughputOpsPerSec": 820.046088071699
+      },
+      "totalDurationUs": 3658330.9690000024,
+      "memBefore": {
+        "rss": 139247616,
+        "heapTotal": 9561088,
+        "heapUsed": 13582613,
+        "external": 2343857,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 141410304,
+        "heapTotal": 11871232,
+        "heapUsed": 7401420,
+        "external": 2355980,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 2162688,
+        "heapTotal": 2310144,
+        "heapUsed": -6181193,
+        "external": 12123,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "match",
+      "group": "Cache",
+      "tag": "miss",
+      "stats": {
+        "count": 5000,
+        "min": 1041.2580000047456,
+        "max": 5566.4620000025025,
+        "mean": 1136.8989210000025,
+        "stddev": 173.45147115139304,
+        "p50": 1078.4640000019863,
+        "p90": 1340.5196000006986,
+        "p95": 1606.9417000002431,
+        "p99": 1672.5394599989522,
+        "p999": 2049.9096089998707,
+        "opsPerSec": 879.5856707475913,
+        "throughputOpsPerSec": 879.4568882466897
+      },
+      "totalDurationUs": 5685327.009000001,
+      "memBefore": {
+        "rss": 139739136,
+        "heapTotal": 9348096,
+        "heapUsed": 7401420,
+        "external": 2360156,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 128065536,
+        "heapTotal": 11510784,
+        "heapUsed": 7401420,
+        "external": 2360156,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -11673600,
+        "heapTotal": 2162688,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "delete",
+      "group": "Cache",
+      "tag": "small",
+      "stats": {
+        "count": 3000,
+        "min": 6.031000004441012,
+        "max": 10952.49899999908,
+        "mean": 40.84505866663434,
+        "stddev": 470.5210492118356,
+        "p50": 12.197999996715225,
+        "p90": 19.18309999673511,
+        "p95": 22.310600000491828,
+        "p99": 36.73078000567318,
+        "p999": 9358.137788003745,
+        "opsPerSec": 24482.76566724297,
+        "throughputOpsPerSec": 24436.108690443827
+      },
+      "totalDurationUs": 122769.13799999602,
+      "memBefore": {
+        "rss": 138256384,
+        "heapTotal": 9545728,
+        "heapUsed": 10835165,
+        "external": 2299740,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 121823232,
+        "heapTotal": 10430464,
+        "heapUsed": 10835165,
+        "external": 2299740,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -16433152,
+        "heapTotal": 884736,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "delete",
+      "group": "Cache",
+      "tag": "medium",
+      "stats": {
+        "count": 2000,
+        "min": 5.909999999857973,
+        "max": 9958.169999998063,
+        "mean": 85.63281449992428,
+        "stddev": 687.0680578354021,
+        "p50": 21.604000001389068,
+        "p90": 32.77469999811729,
+        "p95": 35.15434999753779,
+        "p99": 1320.076889997287,
+        "p999": 9437.820107000985,
+        "opsPerSec": 11677.766354402427,
+        "throughputOpsPerSec": 11658.18817159745
+      },
+      "totalDurationUs": 171553.24400000245,
+      "memBefore": {
+        "rss": 133144576,
+        "heapTotal": 9381888,
+        "heapUsed": 12929971,
+        "external": 2348666,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 126652416,
+        "heapTotal": 9840640,
+        "heapUsed": 12929971,
+        "external": 2348666,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -6492160,
+        "heapTotal": 458752,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "limit",
+      "group": "RateLimiter",
+      "tag": "same key (hot)",
+      "stats": {
+        "count": 10000,
+        "min": 12.380000000121072,
+        "max": 11609.898000002431,
+        "mean": 25.4340834999879,
+        "stddev": 288.58286294118903,
+        "p50": 13.248999995994382,
+        "p90": 20.9493000045768,
+        "p95": 22.407050003675977,
+        "p99": 31.907339996832896,
+        "p999": 1632.6149340004047,
+        "opsPerSec": 39317.320004885405,
+        "throughputOpsPerSec": 39222.95913402639
+      },
+      "totalDurationUs": 254952.71700000012,
+      "memBefore": {
+        "rss": 120868864,
+        "heapTotal": 9365504,
+        "heapUsed": 12929971,
+        "external": 2353219,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 126607360,
+        "heapTotal": 14592000,
+        "heapUsed": 12929971,
+        "external": 2353219,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 5738496,
+        "heapTotal": 5226496,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "limit",
+      "group": "RateLimiter",
+      "tag": "100 unique keys",
+      "stats": {
+        "count": 10000,
+        "min": 12.841999996453524,
+        "max": 8622.051999998803,
+        "mean": 23.984220299993467,
+        "stddev": 233.7905735799371,
+        "p50": 13.695000001462176,
+        "p90": 21.622000000206754,
+        "p95": 23.5300999986066,
+        "p99": 31.48409999914293,
+        "p999": 1262.4888100049482,
+        "opsPerSec": 41694.080003104056,
+        "throughputOpsPerSec": 41590.280052101414
+      },
+      "totalDurationUs": 240440.79500000225,
+      "memBefore": {
+        "rss": 123817984,
+        "heapTotal": 9447424,
+        "heapUsed": 12929971,
+        "external": 2388138,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 122437632,
+        "heapTotal": 14575616,
+        "heapUsed": 12929971,
+        "external": 2388138,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": -1380352,
+        "heapTotal": 5128192,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "limit",
+      "group": "RateLimiter",
+      "tag": "10000 unique keys",
+      "stats": {
+        "count": 10000,
+        "min": 14.823999998043291,
+        "max": 11031.081999994058,
+        "mean": 41.97230350002646,
+        "stddev": 418.08693877340744,
+        "p50": 15.919999998004641,
+        "p90": 25.40440000011586,
+        "p95": 29.046849995574988,
+        "p99": 45.87672000372552,
+        "p999": 8862.866739003128,
+        "opsPerSec": 23825.235133910854,
+        "throughputOpsPerSec": 23791.19207292879
+      },
+      "totalDurationUs": 420323.6210000032,
+      "memBefore": {
+        "rss": 122875904,
+        "heapTotal": 9447424,
+        "heapUsed": 12929971,
+        "external": 2397577,
+        "arrayBuffers": 65884
+      },
+      "memAfter": {
+        "rss": 126910464,
+        "heapTotal": 14575616,
+        "heapUsed": 12929971,
+        "external": 2397577,
+        "arrayBuffers": 65884
+      },
+      "memDelta": {
+        "rss": 4034560,
+        "heapTotal": 5128192,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "setSecret",
+      "group": "Secrets",
+      "tag": "encrypt + write",
+      "stats": {
+        "count": 2000,
+        "min": 12.974999997823033,
+        "max": 9323.298999996041,
+        "mean": 38.08538350010713,
+        "stddev": 384.61966483744834,
+        "p50": 14.062500002182787,
+        "p90": 21.986299999116458,
+        "p95": 26.114999999481366,
+        "p99": 40.990880000317695,
+        "p999": 7413.828542001214,
+        "opsPerSec": 26256.792188982086,
+        "throughputOpsPerSec": 26212.38815550742
+      },
+      "totalDurationUs": 76299.80100000103,
+      "memBefore": {
+        "rss": 127643648,
+        "heapTotal": 9332736,
+        "heapUsed": 12929971,
+        "external": 2477079,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 121073664,
+        "heapTotal": 10954752,
+        "heapUsed": 12929971,
+        "external": 3290859,
+        "arrayBuffers": 879808
+      },
+      "memDelta": {
+        "rss": -6569984,
+        "heapTotal": 1622016,
+        "heapUsed": 0,
+        "external": 813780,
+        "arrayBuffers": 813780
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "getSecret",
+      "group": "Secrets",
+      "tag": "decrypt",
+      "stats": {
+        "count": 5000,
+        "min": 4.5879999961471185,
+        "max": 217.49799999815878,
+        "mean": 7.118982399988454,
+        "stddev": 4.754350664497377,
+        "p50": 6.0635000008915085,
+        "p90": 10.18429999894579,
+        "p95": 11.588500001380455,
+        "p99": 17.64054000545003,
+        "p999": 31.65731799953944,
+        "opsPerSec": 140469.5142948551,
+        "throughputOpsPerSec": 139269.27583569597
+      },
+      "totalDurationUs": 35901.6730000003,
+      "memBefore": {
+        "rss": 122187776,
+        "heapTotal": 9397248,
+        "heapUsed": 12929971,
+        "external": 2488450,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 124940288,
+        "heapTotal": 13552640,
+        "heapUsed": 12929971,
+        "external": 4417350,
+        "arrayBuffers": 1994928
+      },
+      "memDelta": {
+        "rss": 2752512,
+        "heapTotal": 4155392,
+        "heapUsed": 0,
+        "external": 1928900,
+        "arrayBuffers": 1928900
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "getSecret",
+      "group": "Secrets",
+      "tag": "miss",
+      "stats": {
+        "count": 10000,
+        "min": 2.0580000054906122,
+        "max": 41.52600000088569,
+        "mean": 2.2775855000756566,
+        "stddev": 0.9146564575337058,
+        "p50": 2.126999999745749,
+        "p90": 2.2670999962429055,
+        "p95": 3.4220500012452244,
+        "p99": 3.8420399982715034,
+        "p999": 15.707353998325111,
+        "opsPerSec": 439061.45344127895,
+        "throughputOpsPerSec": 429855.49289978266
+      },
+      "totalDurationUs": 23263.632000001962,
+      "memBefore": {
+        "rss": 124149760,
+        "heapTotal": 9479168,
+        "heapUsed": 12929971,
+        "external": 2524354,
+        "arrayBuffers": 66172
+      },
+      "memAfter": {
+        "rss": 124420096,
+        "heapTotal": 9937920,
+        "heapUsed": 12929971,
+        "external": 2524354,
+        "arrayBuffers": 66172
+      },
+      "memDelta": {
+        "rss": 270336,
+        "heapTotal": 458752,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "listSecrets",
+      "group": "Secrets",
+      "stats": {
+        "count": 1000,
+        "min": 201.36600000114413,
+        "max": 971.1560000068857,
+        "mean": 239.50955200015596,
+        "stddev": 65.3537253262632,
+        "p50": 216.76899999874877,
+        "p90": 259.8126000026241,
+        "p95": 417.65420000047,
+        "p99": 462.32766000510304,
+        "p999": 957.1340359991297,
+        "opsPerSec": 4175.19882463539,
+        "throughputOpsPerSec": 4172.280017433072
+      },
+      "totalDurationUs": 239677.10600000282,
+      "memBefore": {
+        "rss": 130461696,
+        "heapTotal": 9561088,
+        "heapUsed": 12929971,
+        "external": 2540229,
+        "arrayBuffers": 66172
+      },
+      "memAfter": {
+        "rss": 153903104,
+        "heapTotal": 35595264,
+        "heapUsed": 7827835,
+        "external": 2556379,
+        "arrayBuffers": 66172
+      },
+      "memDelta": {
+        "rss": 23441408,
+        "heapTotal": 26034176,
+        "heapUsed": -5102136,
+        "external": 16150,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "deleteSecret",
+      "group": "Secrets",
+      "stats": {
+        "count": 3000,
+        "min": 4.522000002907589,
+        "max": 10049.71900000237,
+        "mean": 32.60895266659645,
+        "stddev": 408.1110128996722,
+        "p50": 10.354000001825625,
+        "p90": 16.49840000391123,
+        "p95": 19.060800003353464,
+        "p99": 32.250599996623336,
+        "p999": 8870.415082998796,
+        "opsPerSec": 30666.42496078592,
+        "throughputOpsPerSec": 30612.478864761593
+      },
+      "totalDurationUs": 97999.2510000011,
+      "memBefore": {
+        "rss": 154775552,
+        "heapTotal": 9462784,
+        "heapUsed": 8879938,
+        "external": 2540359,
+        "arrayBuffers": 66172
+      },
+      "memAfter": {
+        "rss": 126963712,
+        "heapTotal": 9561088,
+        "heapUsed": 8879938,
+        "external": 2540359,
+        "arrayBuffers": 66172
+      },
+      "memDelta": {
+        "rss": -27811840,
+        "heapTotal": 98304,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "writeDataPoint",
+      "group": "AnalyticsEngine",
+      "tag": "minimal",
+      "stats": {
+        "count": 10000,
+        "min": 14.923999995517079,
+        "max": 29152.878000000783,
+        "mean": 104.15873399999398,
+        "stddev": 1272.4193197548047,
+        "p50": 16.63600000028964,
+        "p90": 26.317000003473368,
+        "p95": 32.56450000008039,
+        "p99": 70.43726000105387,
+        "p999": 24900.38270699694,
+        "opsPerSec": 9600.731130238753,
+        "throughputOpsPerSec": 9595.495542771923
+      },
+      "totalDurationUs": 1042155.660999997,
+      "memBefore": {
+        "rss": 127004672,
+        "heapTotal": 9348096,
+        "heapUsed": 8879938,
+        "external": 2556318,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 120623104,
+        "heapTotal": 11527168,
+        "heapUsed": 8879938,
+        "external": 2556318,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": -6381568,
+        "heapTotal": 2179072,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "writeDataPoint",
+      "group": "AnalyticsEngine",
+      "tag": "with blobs",
+      "stats": {
+        "count": 5000,
+        "min": 15.620000005583279,
+        "max": 25916.17799999949,
+        "mean": 142.91931799990854,
+        "stddev": 1631.692507208173,
+        "p50": 17.096999996283557,
+        "p90": 27.029100003710482,
+        "p95": 31.86699999787379,
+        "p99": 63.62465000064067,
+        "p999": 25588.49644200089,
+        "opsPerSec": 6996.954743379338,
+        "throughputOpsPerSec": 6994.077712940386
+      },
+      "totalDurationUs": 714890.5410000007,
+      "memBefore": {
+        "rss": 121057280,
+        "heapTotal": 9447424,
+        "heapUsed": 8879938,
+        "external": 2563720,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 119169024,
+        "heapTotal": 10364928,
+        "heapUsed": 8879938,
+        "external": 2563720,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": -1888256,
+        "heapTotal": 917504,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "query",
+      "group": "AnalyticsEngine",
+      "tag": "100 events",
+      "stats": {
+        "count": 1000,
+        "min": 88.67699999973411,
+        "max": 818.9980000024661,
+        "mean": 108.8152729999565,
+        "stddev": 31.370637515373915,
+        "p50": 102.81350000150269,
+        "p90": 118.95100000256208,
+        "p95": 174.8392500030604,
+        "p99": 200.318320002043,
+        "p999": 254.81274999745196,
+        "opsPerSec": 9189.886423392052,
+        "throughputOpsPerSec": 9184.993905986243
+      },
+      "totalDurationUs": 108873.23499999911,
+      "memBefore": {
+        "rss": 120385536,
+        "heapTotal": 9464832,
+        "heapUsed": 8879938,
+        "external": 2584312,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 148213760,
+        "heapTotal": 34417664,
+        "heapUsed": 7743565,
+        "external": 2590317,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": 27828224,
+        "heapTotal": 24952832,
+        "heapUsed": -1136373,
+        "external": 6005,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "createHyperdrive",
+      "group": "Hyperdrive",
+      "tag": "parse postgresql URL",
+      "stats": {
+        "count": 100000,
+        "min": 0.8379999999306165,
+        "max": 3284.5609999931185,
+        "mean": 1.4857545200120512,
+        "stddev": 13.821964346927343,
+        "p50": 1.0150000016437843,
+        "p90": 2.0450000010896474,
+        "p95": 2.6240000006509945,
+        "p99": 5.099030001729245,
+        "p999": 19.536039999788198,
+        "opsPerSec": 673058.6961242352,
+        "throughputOpsPerSec": 651880.4534689034
+      },
+      "totalDurationUs": 153402.36000000004,
+      "memBefore": {
+        "rss": 148287488,
+        "heapTotal": 9481216,
+        "heapUsed": 7743565,
+        "external": 2596266,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 182202368,
+        "heapTotal": 31879168,
+        "heapUsed": 8521494,
+        "external": 2606678,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": 33914880,
+        "heapTotal": 22397952,
+        "heapUsed": 777929,
+        "external": 10412,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "createHyperdrive",
+      "group": "Hyperdrive",
+      "tag": "with URL-encoded password",
+      "stats": {
+        "count": 100000,
+        "min": 0.8390000002691522,
+        "max": 1313.2560000012745,
+        "mean": 1.1728448799912439,
+        "stddev": 5.024858383465239,
+        "p50": 0.9510000018053688,
+        "p90": 1.6810000015539117,
+        "p95": 2.1100000012665987,
+        "p99": 3.418020000244713,
+        "p999": 10.5991270010932,
+        "opsPerSec": 852627.6723034898,
+        "throughputOpsPerSec": 821525.357678178
+      },
+      "totalDurationUs": 121724.78799999953,
+      "memBefore": {
+        "rss": 184061952,
+        "heapTotal": 9513984,
+        "heapUsed": 8521494,
+        "external": 2570412,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 190160896,
+        "heapTotal": 29804544,
+        "heapUsed": 8521494,
+        "external": 2570412,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": 6098944,
+        "heapTotal": 20290560,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "parseCron",
+      "group": "Cron",
+      "tag": "every minute",
+      "stats": {
+        "count": 100000,
+        "min": 2.4909999992814846,
+        "max": 1870.122000000265,
+        "mean": 4.033723309998386,
+        "stddev": 15.08244138416975,
+        "p50": 3.093000006629154,
+        "p90": 5.549000001337845,
+        "p95": 6.165049998890015,
+        "p99": 8.390069995511984,
+        "p999": 27.123015007120618,
+        "opsPerSec": 247909.91427728842,
+        "throughputOpsPerSec": 244851.09308543
+      },
+      "totalDurationUs": 408411.49099999893,
+      "memBefore": {
+        "rss": 192577536,
+        "heapTotal": 9563136,
+        "heapUsed": 8554081,
+        "external": 2663723,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 153792512,
+        "heapTotal": 37350400,
+        "heapUsed": 9722373,
+        "external": 2698357,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": -38785024,
+        "heapTotal": 27787264,
+        "heapUsed": 1168292,
+        "external": 34634,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "parseCron",
+      "group": "Cron",
+      "tag": "complex expression",
+      "stats": {
+        "count": 50000,
+        "min": 2.776000001176726,
+        "max": 3136.288000001514,
+        "mean": 4.678540099991223,
+        "stddev": 18.288945266931627,
+        "p50": 3.779999999096617,
+        "p90": 6.708000000799075,
+        "p95": 7.574000002932735,
+        "p99": 11.38600999838673,
+        "p999": 32.46912300521902,
+        "opsPerSec": 213741.8892705175,
+        "throughputOpsPerSec": 210782.7678612068
+      },
+      "totalDurationUs": 237211.04199999536,
+      "memBefore": {
+        "rss": 156225536,
+        "heapTotal": 9481216,
+        "heapUsed": 9722373,
+        "external": 2667571,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 153935872,
+        "heapTotal": 36006912,
+        "heapUsed": 8461203,
+        "external": 2748867,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": -2289664,
+        "heapTotal": 26525696,
+        "heapUsed": -1261170,
+        "external": 81296,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "matchesCron",
+      "group": "Cron",
+      "stats": {
+        "count": 1000000,
+        "min": 0.13300000136950985,
+        "max": 326.4350000026752,
+        "mean": 0.16397101600045424,
+        "stddev": 0.35973023098886575,
+        "p50": 0.14000000373926014,
+        "p90": 0.2539999986765906,
+        "p95": 0.27400000544730574,
+        "p99": 0.3219999998691492,
+        "p999": 0.548001003611764,
+        "opsPerSec": 6098638.798440022,
+        "throughputOpsPerSec": 4806879.321117159
+      },
+      "totalDurationUs": 208035.1789999986,
+      "memBefore": {
+        "rss": 158318592,
+        "heapTotal": 9645056,
+        "heapUsed": 8461203,
+        "external": 2652519,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 141070336,
+        "heapTotal": 9645056,
+        "heapUsed": 8461203,
+        "external": 2652519,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": -17248256,
+        "heapTotal": 0,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "computeNextRun",
+      "group": "Cron",
+      "tag": "*/15 * * * *",
+      "stats": {
+        "count": 10000,
+        "min": 3.973999999288935,
+        "max": 758.5509999989881,
+        "mean": 7.2789048000166074,
+        "stddev": 15.013883472727533,
+        "p50": 7.105499997123843,
+        "p90": 9.282199999142904,
+        "p95": 10.464049999063718,
+        "p99": 15.031770001951433,
+        "p999": 38.956562002612394,
+        "opsPerSec": 137383.30524637696,
+        "throughputOpsPerSec": 135875.8291669624
+      },
+      "totalDurationUs": 73596.6069999995,
+      "memBefore": {
+        "rss": 164749312,
+        "heapTotal": 9563136,
+        "heapUsed": 8461203,
+        "external": 2665622,
+        "arrayBuffers": 66028
+      },
+      "memAfter": {
+        "rss": 191479808,
+        "heapTotal": 35908608,
+        "heapUsed": 7935400,
+        "external": 2686584,
+        "arrayBuffers": 66028
+      },
+      "memDelta": {
+        "rss": 26730496,
+        "heapTotal": 26345472,
+        "heapUsed": -525803,
+        "external": 20962,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "serve",
+      "group": "StaticAssets",
+      "tag": "html",
+      "stats": {
+        "count": 5000,
+        "min": 37.1439999944414,
+        "max": 1936.2010000040755,
+        "mean": 53.95324100001744,
+        "stddev": 63.78619435442449,
+        "p50": 46.44949999783421,
+        "p90": 55.43159999942874,
+        "p95": 62.70775000120925,
+        "p99": 200.48959999578116,
+        "p999": 1139.4764400022334,
+        "opsPerSec": 18534.56773800997,
+        "throughputOpsPerSec": 18503.333449534428
+      },
+      "totalDurationUs": 270221.57999999763,
+      "memBefore": {
+        "rss": 187715584,
+        "heapTotal": 9398272,
+        "heapUsed": 8036751,
+        "external": 2666094,
+        "arrayBuffers": 1369
+      },
+      "memAfter": {
+        "rss": 113741824,
+        "heapTotal": 9853952,
+        "heapUsed": 13286426,
+        "external": 8357666,
+        "arrayBuffers": 5666369
+      },
+      "memDelta": {
+        "rss": -73973760,
+        "heapTotal": 455680,
+        "heapUsed": 5249675,
+        "external": 5691572,
+        "arrayBuffers": 5665000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "serve",
+      "group": "StaticAssets",
+      "tag": "js",
+      "stats": {
+        "count": 5000,
+        "min": 38.52599999663653,
+        "max": 3886.9439999980386,
+        "mean": 53.06569599995273,
+        "stddev": 69.65542745650899,
+        "p50": 46.230500000092434,
+        "p90": 55.98019999742974,
+        "p95": 63.02805000341324,
+        "p99": 155.96760000131454,
+        "p999": 580.214172002111,
+        "opsPerSec": 18844.565800114837,
+        "throughputOpsPerSec": 18816.6490177161
+      },
+      "totalDurationUs": 265722.1270000009,
+      "memBefore": {
+        "rss": 114012160,
+        "heapTotal": 9381888,
+        "heapUsed": 13667314,
+        "external": 2673365,
+        "arrayBuffers": 3868
+      },
+      "memAfter": {
+        "rss": 117235712,
+        "heapTotal": 9737216,
+        "heapUsed": 25646717,
+        "external": 20838189,
+        "arrayBuffers": 18163868
+      },
+      "memDelta": {
+        "rss": 3223552,
+        "heapTotal": 355328,
+        "heapUsed": 11979403,
+        "external": 18164824,
+        "arrayBuffers": 18160000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "serve",
+      "group": "StaticAssets",
+      "tag": "304 If-None-Match",
+      "stats": {
+        "count": 10000,
+        "min": 10.625000002619345,
+        "max": 636.2399999998161,
+        "mean": 14.253529600006004,
+        "stddev": 9.462684581028267,
+        "p50": 12.266000001545763,
+        "p90": 19.711000000825152,
+        "p95": 21.682049999071747,
+        "p99": 29.140010006012744,
+        "p999": 89.84314700156395,
+        "opsPerSec": 70158.06106015865,
+        "throughputOpsPerSec": 69823.11849039246
+      },
+      "totalDurationUs": 143219.0399999963,
+      "memBefore": {
+        "rss": 117506048,
+        "heapTotal": 9414656,
+        "heapUsed": 25646717,
+        "external": 2687802,
+        "arrayBuffers": 3980
+      },
+      "memAfter": {
+        "rss": 139440128,
+        "heapTotal": 20576256,
+        "heapUsed": 25646717,
+        "external": 3807802,
+        "arrayBuffers": 1123980
+      },
+      "memDelta": {
+        "rss": 21934080,
+        "heapTotal": 11161600,
+        "heapUsed": 0,
+        "external": 1120000,
+        "arrayBuffers": 1120000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "serve",
+      "group": "StaticAssets",
+      "tag": "gzipped",
+      "stats": {
+        "count": 5000,
+        "min": 47.32199999853037,
+        "max": 3476.5019999977085,
+        "mean": 61.19566559992818,
+        "stddev": 72.22927404502768,
+        "p50": 53.253999998560175,
+        "p90": 65.80090000352357,
+        "p95": 73.66855000291254,
+        "p99": 235.80083000400955,
+        "p999": 673.5050249990061,
+        "opsPerSec": 16341.026610243678,
+        "throughputOpsPerSec": 16316.391167230046
+      },
+      "totalDurationUs": 306440.3119999988,
+      "memBefore": {
+        "rss": 138010624,
+        "heapTotal": 9529344,
+        "heapUsed": 9015737,
+        "external": 2694371,
+        "arrayBuffers": 465
+      },
+      "memAfter": {
+        "rss": 126844928,
+        "heapTotal": 9818112,
+        "heapUsed": 8942467,
+        "external": 3862647,
+        "arrayBuffers": 1145465
+      },
+      "memDelta": {
+        "rss": -11165696,
+        "heapTotal": 288768,
+        "heapUsed": -73270,
+        "external": 1168276,
+        "arrayBuffers": 1145000
+      },
+      "warmupIterations": 100
+    },
+    {
+      "name": "serve",
+      "group": "StaticAssets",
+      "tag": "404 miss",
+      "stats": {
+        "count": 10000,
+        "min": 6.304000002273824,
+        "max": 891.1210000005667,
+        "mean": 11.356284699971003,
+        "stddev": 11.535254839350852,
+        "p50": 9.621499997592764,
+        "p90": 15.1549999944109,
+        "p95": 16.362100002152147,
+        "p99": 21.71903999667848,
+        "p999": 84.33818800294111,
+        "opsPerSec": 88056.96813875699,
+        "throughputOpsPerSec": 87527.26036524307
+      },
+      "totalDurationUs": 114250.11999999697,
+      "memBefore": {
+        "rss": 127385600,
+        "heapTotal": 9512960,
+        "heapUsed": 8942467,
+        "external": 2709499,
+        "arrayBuffers": 465
+      },
+      "memAfter": {
+        "rss": 134406144,
+        "heapTotal": 15497216,
+        "heapUsed": 8942467,
+        "external": 2709499,
+        "arrayBuffers": 465
+      },
+      "memDelta": {
+        "rss": 7020544,
+        "heapTotal": 5984256,
+        "heapUsed": 0,
+        "external": 0,
+        "arrayBuffers": 0
+      },
+      "warmupIterations": 100
+    }
+  ],
+  "groups": {
+    "KV": {
+      "benchmarkCount": 13,
+      "totalDurationUs": 2499442.1540000006,
+      "fastestOp": {
+        "name": "get",
+        "tag": "miss",
+        "opsPerSec": 110144.53650715006
+      },
+      "slowestOp": {
+        "name": "put",
+        "tag": "large (64KB)",
+        "opsPerSec": 1845.0652406305064
+      }
+    },
+    "D1": {
+      "benchmarkCount": 14,
+      "totalDurationUs": 1840232.4659999951,
+      "fastestOp": {
+        "name": "prepare + bind",
+        "opsPerSec": 4189799.012567247
+      },
+      "slowestOp": {
+        "name": "all",
+        "tag": "1000 rows",
+        "opsPerSec": 2152.1492378101666
+      }
+    },
+    "R2": {
+      "benchmarkCount": 12,
+      "totalDurationUs": 2717281.989000003,
+      "fastestOp": {
+        "name": "get",
+        "tag": "miss",
+        "opsPerSec": 217981.10435129103
+      },
+      "slowestOp": {
+        "name": "multipart",
+        "tag": "5 parts × 64KB",
+        "opsPerSec": 155.71199607615415
+      }
+    },
+    "DurableObjects": {
+      "benchmarkCount": 9,
+      "totalDurationUs": 1108799.4079999917,
+      "fastestOp": {
+        "name": "storage.get",
+        "tag": "single key",
+        "opsPerSec": 200054.57088561606
+      },
+      "slowestOp": {
+        "name": "storage.list",
+        "tag": "100 keys",
+        "opsPerSec": 11473.250231825115
+      }
+    },
+    "Queues": {
+      "benchmarkCount": 5,
+      "totalDurationUs": 1003785.9039999966,
+      "fastestOp": {
+        "name": "send",
+        "tag": "small",
+        "opsPerSec": 22181.072291237313
+      },
+      "slowestOp": {
+        "name": "sendBatch",
+        "tag": "100 msgs",
+        "opsPerSec": 2188.73134468789
+      }
+    },
+    "Vectorize": {
+      "benchmarkCount": 10,
+      "totalDurationUs": 6007849.460000009,
+      "fastestOp": {
+        "name": "getByIds",
+        "tag": "10 ids",
+        "opsPerSec": 12202.42309250847
+      },
+      "slowestOp": {
+        "name": "query",
+        "tag": "topK=10, 10K vectors, 384d",
+        "opsPerSec": 124.54359125048352
+      }
+    },
+    "Cache": {
+      "benchmarkCount": 7,
+      "totalDurationUs": 16499086.509,
+      "fastestOp": {
+        "name": "delete",
+        "tag": "small",
+        "opsPerSec": 24482.76566724297
+      },
+      "slowestOp": {
+        "name": "match",
+        "tag": "medium (hit)",
+        "opsPerSec": 820.1341113479892
+      }
+    },
+    "RateLimiter": {
+      "benchmarkCount": 3,
+      "totalDurationUs": 915717.1330000055,
+      "fastestOp": {
+        "name": "limit",
+        "tag": "100 unique keys",
+        "opsPerSec": 41694.080003104056
+      },
+      "slowestOp": {
+        "name": "limit",
+        "tag": "10000 unique keys",
+        "opsPerSec": 23825.235133910854
+      }
+    },
+    "Secrets": {
+      "benchmarkCount": 5,
+      "totalDurationUs": 473141.4630000072,
+      "fastestOp": {
+        "name": "getSecret",
+        "tag": "miss",
+        "opsPerSec": 439061.45344127895
+      },
+      "slowestOp": {
+        "name": "listSecrets",
+        "opsPerSec": 4175.19882463539
+      }
+    },
+    "AnalyticsEngine": {
+      "benchmarkCount": 3,
+      "totalDurationUs": 1865919.436999997,
+      "fastestOp": {
+        "name": "writeDataPoint",
+        "tag": "minimal",
+        "opsPerSec": 9600.731130238753
+      },
+      "slowestOp": {
+        "name": "writeDataPoint",
+        "tag": "with blobs",
+        "opsPerSec": 6996.954743379338
+      }
+    },
+    "Hyperdrive": {
+      "benchmarkCount": 2,
+      "totalDurationUs": 275127.1479999996,
+      "fastestOp": {
+        "name": "createHyperdrive",
+        "tag": "with URL-encoded password",
+        "opsPerSec": 852627.6723034898
+      },
+      "slowestOp": {
+        "name": "createHyperdrive",
+        "tag": "parse postgresql URL",
+        "opsPerSec": 673058.6961242352
+      }
+    },
+    "Cron": {
+      "benchmarkCount": 4,
+      "totalDurationUs": 927254.3189999923,
+      "fastestOp": {
+        "name": "matchesCron",
+        "opsPerSec": 6098638.798440022
+      },
+      "slowestOp": {
+        "name": "computeNextRun",
+        "tag": "*/15 * * * *",
+        "opsPerSec": 137383.30524637696
+      }
+    },
+    "StaticAssets": {
+      "benchmarkCount": 5,
+      "totalDurationUs": 1099853.1789999907,
+      "fastestOp": {
+        "name": "serve",
+        "tag": "404 miss",
+        "opsPerSec": 88056.96813875699
+      },
+      "slowestOp": {
+        "name": "serve",
+        "tag": "gzipped",
+        "opsPerSec": 16341.026610243678
+      }
+    }
+  }
+}
