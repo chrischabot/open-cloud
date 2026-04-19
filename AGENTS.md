@@ -6,9 +6,9 @@ This file exists so coding agents that don't look for `CLAUDE.md` (Cursor, Aider
 
 Quick pointers:
 
-- **What this is:** self-hosted Cloudflare developer platform replica — Workers, KV, D1, R2, Durable Objects, Queues, Vectorize, AI Gateway. TypeScript on Bun, SQLite storage.
+- **What this is:** self-hosted Cloudflare developer platform replica — Workers, KV, D1, R2, Durable Objects, Queues, Vectorize, AI Gateway, and more. TypeScript on Bun, SQLite storage.
 - **How to run:** `bun install && bun start`
-- **How to test:** `bun test`
+- **How to test:** `bun test` (420 tests across 24 files, ~8 s)
 - **How to benchmark:** `bun run benchmarks/run.ts`
 - **Overview:** [README.md](README.md)
 - **Internals & diagrams:** [documentation/implementation.md](documentation/implementation.md)

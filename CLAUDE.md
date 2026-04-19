@@ -14,19 +14,19 @@ A self-hosted replica of the Cloudflare developer platform — Workers, KV, D1, 
 
 ```bash
 bun install              # once
-bun start                # HTTP server on :8080, all services on
+bun start                # HTTP server on :8080, all default services on
 bun run dev              # same, with file watch
 ```
 
-Data directory defaults to `./data` (override with `PLATFORM_STORAGE_DATA_DIR`). Safe to delete for a clean slate.
+Data directory defaults to `./data`. To override at startup, pass `{ storage: { dataDir: "..." } }` into `new PlatformServer({...})`. (`PLATFORM_STORAGE_DATA_DIR` is only honored on the Effect `appLayer` path, not on `bun start`.) Safe to delete the directory for a clean slate.
 
 ## Testing
 
 ```bash
-bun test                                   # full suite (~343 tests, ~5 s)
-bun test tests/<service>.test.ts           # single service
-bun test tests/integration.test.ts         # full server + worker e2e
-bun test tests/worker-isolation.integration.test.ts
+bun test                                              # full suite (420 tests, ~8 s)
+bun test tests/<service>.test.ts                      # single service
+bun test tests/integration.test.ts                    # full server + worker e2e
+bun test tests/worker-isolation.integration.test.ts   # isolate-mode smoke
 ```
 
 **Rules:**
@@ -38,12 +38,12 @@ bun test tests/worker-isolation.integration.test.ts
 ## Benchmarking
 
 ```bash
-bun run benchmarks/run.ts                  # all suites, ~10 min
+bun run benchmarks/run.ts                  # all suites
 bun run benchmarks/run.ts kv d1 r2         # specific
 bun run benchmarks/run.ts --output reports/my-run.json
 ```
 
-Before and after performance-sensitive changes, capture JSON reports and reference them in your summary. Baseline is `reports/baseline.json`.
+Before and after performance-sensitive changes, capture JSON reports and reference them in your summary. Baseline lives at `reports/baseline.json`.
 
 ## Layout (memorize this)
 
@@ -52,19 +52,25 @@ src/
   server.ts          # HTTP server, admin endpoints, lifecycle
   runtime.ts         # WorkerRuntime — route matching, dispatch, waitUntil
   bindings.ts        # createBindings() — env factory + shared instance cache
-  config.ts          # loadConfig shim
+  config.ts          # loadConfig shim → core/config/defaults.ts
   types.ts           # Cloudflare-compatible type declarations
   index.ts           # Public surface (what the package exports)
-  core/              # PlatformConfigService, PlatformPaths, logging, errors, ids
+  logging.ts         # createLogger shim (legacy)
+  validation.ts      # Resource ID / path validation
+  core/              # PlatformConfigService, PlatformPaths, logging, tracing, errors, ids
   services/
     <name>.ts        # LEGACY class impl — the real code
     <name>/          # Effect v4 wrapper (thin): Service tag, live layer, errors
-  worker-isolate/    # Bun Worker thread pool + RPC
-  app/layers.ts      # Effect layer composition
-  testing/           # withTempDir, makeTestLayer
-tests/               # one file per service
+    audit-log.ts     # Admin audit events (no folder pair)
+    backup.ts        # Snapshot/restore (no folder pair)
+    metrics.ts       # Prometheus renderer (no folder pair)
+  worker-isolate/    # Bun Worker thread pool + RPC (binding-proxy, sandbox, rpc, thread-pool)
+  app/layers.ts      # Effect layer composition root
+  testing/           # withTempDir, runEffect, makeTestLayer
+tests/               # one file per service (24 files, 420 tests)
 benchmarks/          # lib/, services/<name>.bench.ts, run.ts
 documentation/       # per-service docs + implementation.md
+reports/             # baseline.json — keep stable
 ```
 
 Most services have both a legacy class file (`src/services/kv.ts`) and an Effect folder (`src/services/kv/`). **The legacy class is the real implementation.** Effect wrappers are thin — don't duplicate logic there.
@@ -92,10 +98,10 @@ Short version:
 - **Cloudflare API parity first.** Binding shapes must match `@cloudflare/workers-types` so worker code runs unchanged on real Cloudflare.
 - **SQLite for durable state.** WAL mode, busy timeout, idempotent `CREATE TABLE IF NOT EXISTS` on service setup.
 - **No in-memory-only state for things the user wrote.** If a worker pushed data in, that data must survive a restart.
-- **No over-engineering.** We do not have a migrations framework; do additive schema changes. We do not have feature flags; just change the code.
+- **No over-engineering.** No migration framework — do additive schema changes. No feature flags — just change the code.
 - **No comments explaining what code does.** Comments are only for non-obvious *why*.
 - **Don't add backward-compat shims** unless an external caller depends on the shape. Internal refactors update all call sites.
-- **Graceful shutdown matters.** If your service holds a resource, expose `close()` / `dispose()` and hook into `disposeBindingCache()` or the server's shutdown path.
+- **Graceful shutdown matters.** If your service holds a resource, expose `close()` / `dispose()` and hook into `disposeBindingCache()` or the server's shutdown path in `src/server.ts`.
 
 ## Code style
 
@@ -108,27 +114,27 @@ Short version:
 
 - Logs are JSON to stdout. Use `createLogger(component)` from `src/logging.ts`.
 - Prometheus metrics at `/__admin/metrics` — register counters/gauges in `src/services/metrics.ts`.
-- No tracing SDK wired up yet; `src/core/observability/Tracing.ts` is a stub.
+- Tracing skeleton in `src/core/observability/Tracing.ts`. Toggle with `PLATFORM_TRACING_ENABLED=true`. Currently a noop OTEL layer; wire up an exporter when needed.
 
 ## Admin endpoints
 
-All under `/__admin/*`. Require `Authorization: Bearer $PLATFORM_ADMIN_TOKEN` **or** loopback. Never expose to the public internet without a token.
+All under `/__admin/*`. Require `Authorization: Bearer $PLATFORM_ADMIN_TOKEN` (or `X-Admin-Token: …`) **or** loopback. Never expose to the public internet without a token.
 
 | Endpoint | Purpose |
 |----------|---------|
 | `/__admin/health`, `/__admin/readyz` | Readiness + SQLite connectivity |
 | `/__admin/livez` | Liveness probe |
-| `/__admin/workers` | List deployed workers |
+| `/__admin/workers` | List deployed worker IDs |
 | `/__admin/metrics` | Prometheus metrics |
 
 ## Things not to do
 
-- **Don't hit the network from tests.** Stub your HTTP upstream; Workers AI / AI Gateway have testing seams.
+- **Don't hit the network from tests.** Stub HTTP upstreams; Workers AI / AI Gateway have testing seams.
 - **Don't import from `node_modules` at runtime** except for declared dependencies. Prefer Bun stdlib.
 - **Don't introduce new build steps.** This runs directly via `bun`; no `tsc` build, no bundler.
 - **Don't touch `reports/baseline.json`** in a change unrelated to performance. Regenerate only when comparing runs.
-- **Don't rename binding types or config keys** without a migration plan — persisted worker configs will break.
-- **Don't call `rm -rf` on `data/`** from tests; always use `withTempDir`.
+- **Don't rename binding types or config keys** without a migration plan — persisted worker configs (`workers` table in `data/platform.sqlite`) will break.
+- **Don't `rm -rf data/`** from tests; always use `withTempDir`.
 
 ## If you're stuck
 

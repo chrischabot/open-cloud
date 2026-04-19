@@ -408,7 +408,6 @@ open-cloud/
 │   ├── services/                # *.bench.ts one per service
 │   └── reports/                 # JSON output
 ├── documentation/               # This folder
-├── docs/                        # Historical design docs
 ├── reports/                     # Baseline benchmark JSON
 ├── Dockerfile
 ├── .github/workflows/ci.yml
