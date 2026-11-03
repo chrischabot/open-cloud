@@ -1,294 +1,293 @@
 # open-cloud
 
-**A self-hosted, API-compatible replica of the Cloudflare developer platform.**
+open-cloud is a self-hosted replica of the Cloudflare developer platform, written in TypeScript and running on [Bun](https://bun.sh). A Worker keeps its usual `fetch`, `scheduled` and `queue` handlers and makes the same calls to its KV, D1, R2, Durable Object and Queue bindings that it would make on Cloudflare, but the whole platform runs as one process on your laptop, a VPS or a CI machine, with its state in SQLite files and plain directories under `./data`.
 
-Run Workers, D1, KV, R2, Durable Objects, Queues, Vectorize, AI Gateway, and more — on your laptop, a VPS, or inside CI. Pure TypeScript on [Bun](https://bun.sh), backed by SQLite and the local filesystem. No cloud account required.
+Cloudflare's platform is good to build on, but its local workflow of `wrangler dev`, `workerd` and Miniflare boots a C++ runtime to simulate services that in production only Cloudflare hosts. open-cloud takes the other end of that trade-off by reimplementing the services as ordinary TypeScript over SQLite and the filesystem, for people who want to develop offline, run CI against real storage instead of mocks, or host a small service on a machine they control. It also means you can read how a Durable Object alarm survives a restart, open your state with `sqlite3`, clear it with `rm -rf data`, and change a binding that doesn't do what you need.
 
----
+The goal is API compatibility on one machine rather than a copy of Cloudflare's network, so there is no edge, no replication and no global coordination, and the services below cover the common surface rather than all of it. open-cloud is an independent project, not affiliated with or endorsed by Cloudflare.
 
-## Why
+## How it works
 
-Cloudflare's developer platform is great to build on but painful to iterate against. The first-party local workflow (`wrangler dev` + `workerd` + `miniflare`) boots a C++ runtime, syncs state with the edge for most bindings, and still sends you back to the dashboard when something breaks. `open-cloud` is the other end of that tradeoff:
+A single `PlatformServer` owns the HTTP listener, the [worker runtime](documentation/workers.md) and the services. When you deploy a worker, the platform imports its module, builds an `env` object from the binding configuration and records the deployment in `data/platform.sqlite`, which is how workers come back after a restart. An incoming request goes first to the admin endpoints and any optional services you have enabled, then to static assets, and finally to the first worker whose route matches its path.
 
-- **Iterate fast.** Services start in <100 ms. State lives in plain SQLite files you can `sqlite3` / `ls` / `rm -rf`. Tests run in-process with no network.
-- **Develop offline.** Laptop on a plane, CI without egress, airgapped environment — the platform has no external dependencies unless *you* point AI or Browser Rendering at external providers.
-- **Self-host for real.** Deploy the same image to a personal VPS, a Raspberry Pi, or a private Kubernetes cluster. Your code, your data, your limits.
-- **Run CI without mocks.** Integration tests spin up real KV, real D1, real Queues against temp directories. What passes locally passes in prod.
-- **Understand the platform.** The whole stack is under 10k lines of readable TypeScript. If you want to know how Durable Object alarms survive restarts, read the file.
-- **Fork and extend.** Need a service Cloudflare doesn't offer, or a binding shape they don't provide? You own the code.
+The bindings are in-process objects rather than network clients. KV, D1 and Queues sit directly on `bun:sqlite` in WAL mode, R2 writes content-addressed blobs to disk and keeps its metadata in SQLite, and each Durable Object gets its own SQLite file and handles one request at a time. Timers in the same process deliver queue batches, fire cron triggers, wake Durable Object alarms and evict idle instances.
 
-`open-cloud` targets Cloudflare API compatibility, not bit-for-bit behavior parity. Workers you write here run on the real Cloudflare with no code changes, but edge cases (global propagation delays, region-specific routing, proprietary internal rate limits) are intentionally out of scope.
-
----
-
-## Services
-
-| Service | Cloudflare equivalent | Backend | Docs |
-|---------|----------------------|---------|------|
-| **Workers runtime** | Workers | Bun, optionally Worker threads | [workers.md](documentation/workers.md) |
-| **D1** | D1 Database | SQLite (`bun:sqlite`) | [d1.md](documentation/d1.md) |
-| **KV** | Workers KV | SQLite per namespace | [kv.md](documentation/kv.md) |
-| **R2** | R2 Object Storage | Filesystem blobs + SQLite metadata | [r2.md](documentation/r2.md) |
-| **Durable Objects** | Durable Objects | SQLite per instance, actor loop | [durable-objects.md](documentation/durable-objects.md) |
-| **Queues** | Cloudflare Queues | SQLite-persisted, retry + DLQ | [queues.md](documentation/queues.md) |
-| **Workers AI** | Workers AI | Proxy to OpenAI / Ollama / Anthropic | [workers-ai.md](documentation/workers-ai.md) |
-| **Vectorize** | Vectorize | SQLite + in-memory index | [vectorize.md](documentation/vectorize.md) |
-| **AI Gateway** | AI Gateway | Cache + rate limit + fallback proxy | [ai-gateway.md](documentation/ai-gateway.md) |
-| **Cache API** | Cache API | SQLite Request/Response store | [cache.md](documentation/cache.md) |
-| **Static Assets** | Pages / Workers Assets | Filesystem, ETag, gzip | [static-assets.md](documentation/static-assets.md) |
-| **Browser Rendering** | Browser Rendering | Chrome via `puppeteer-core` | [browser-rendering.md](documentation/browser-rendering.md) |
-| **Cron Triggers** | Cron Triggers | SQLite-persisted scheduler | [cron.md](documentation/cron.md) |
-| **Rate Limiter** | Rate Limiting binding | SQLite sliding window | [rate-limiter.md](documentation/rate-limiter.md) |
-| **Secrets** | Secrets bindings | Encrypted SQLite | [secrets.md](documentation/secrets.md) |
-| **Hyperdrive** | Hyperdrive | Connection-string binding | [hyperdrive.md](documentation/hyperdrive.md) |
-| **Analytics Engine** | Analytics Engine | SQLite event dataset | [analytics-engine.md](documentation/analytics-engine.md) |
-| **Email Workers** | Email Workers | Router with forward/reply/reject | [email.md](documentation/email.md) |
-| **Workflows** | Workflows | Durable step execution with replay | [workflows.md](documentation/workflows.md) |
-| **Artifacts** | Artifacts (Git for agents) | Per-repo SQLite + smart-HTTP, no `git` binary | [artifacts.md](documentation/artifacts.md) |
-| **MCP** | Managed MCP | Tool/resource server, Streamable HTTP | [mcp.md](documentation/mcp.md) |
-| **OAuth** | Workers OAuth | OAuth 2.1 authorization code provider | [oauth.md](documentation/oauth.md) |
-| **Service Bindings** | `env.SERVICE.fetch()` | Direct dispatch or RPC over threads | [service-bindings.md](documentation/service-bindings.md) |
-
-How everything fits together: [**documentation/implementation.md**](documentation/implementation.md).
-
----
+Workers normally run in the main process, which makes dispatch a direct function call but lets one badly behaved worker stall the others. Setting `runtime: { isolation: "isolate" }` moves each worker to its own Bun Worker thread with a separate JavaScript heap, and every binding call becomes a structured-clone message back to the main thread, where the services and Durable Object classes stay. That keeps a worker's globals, crashes and busy loops out of the main thread, but it isn't a security sandbox: the thread still has Bun's filesystem and network APIs, `workerMemoryLimitMb` isn't enforced on Bun, and going over `workerCpuTimeMs` only logs a warning. In either mode, run only code you trust.
 
 ## Quick start
 
+You need Bun 1.2 or newer on macOS or Linux, or WSL2 on Windows.
+
 ```bash
-# Requirements: Bun 1.2+
+git clone https://github.com/chrischabot/open-cloud.git
+cd open-cloud
 bun install
-
-# Run the full test suite (420 tests, ~8 s)
-bun test
-
-# Start the server (default :8080)
-bun start
-
-# Dev mode with hot reload
-bun run dev
 ```
 
-Deploy a worker programmatically:
+`bun start` now runs the server on port 8080, but application requests get a 404 because nothing is deployed, and deployment happens in code rather than through a CLI or an upload API. To deploy something, add a worker at `workers/hello.ts`:
 
 ```typescript
-import { PlatformServer } from "open-cloud";
+export default {
+  async fetch(request, env) {
+    const visits = Number((await env.STATS.get("visits")) ?? 0) + 1;
+    await env.STATS.put("visits", String(visits));
+    return Response.json({ visits });
+  },
+};
+```
+
+and a host script at `serve.ts`. The package is private, so the script imports from the checkout:
+
+```typescript
+import { PlatformServer } from "./src/server.ts";
 
 const server = new PlatformServer();
 await server.start();
 
 await server.deployWorker({
+  id: "hello",
+  name: "hello",
+  scriptPath: `${import.meta.dir}/workers/hello.ts`,
+  bindings: {
+    STATS: { type: "kv", name: "STATS", resourceId: "stats" },
+  },
+  routes: ["/*"],
+});
+```
+
+Then run it and make a request:
+
+```bash
+bun run serve.ts
+curl http://localhost:8080/
+```
+
+Each request returns a higher `visits` count. The count lives in `data/kv/stats.sqlite`, and the next start brings the deployment back as well, even from a plain `bun start`. For development, use `bun --watch run serve.ts`, and delete `data/` whenever you want a clean slate. Keep `scriptPath` absolute, because the runtime passes it straight to `import()` from inside `src/`, so a relative path resolves against that directory and not your working directory.
+
+## Using more of the platform
+
+A larger worker can use several bindings, a Durable Object class, a queue consumer and a cron handler:
+
+```typescript
+// workers/api.ts
+export class Counter {
+  constructor(state) {
+    this.state = state;
+  }
+
+  async fetch() {
+    const n = ((await this.state.storage.get("n")) ?? 0) + 1;
+    await this.state.storage.put("n", n);
+    return Response.json({ n });
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const stub = env.COUNTER.get(env.COUNTER.idFromName("global"));
+    const { n } = await (await stub.fetch("https://do/increment")).json();
+    await env.FILES.put(`hits/${n}.txt`, request.url);
+    await env.HITS.send({ n });
+    return Response.json({ n });
+  },
+
+  async queue(batch, env) {
+    await env.DB.exec("CREATE TABLE IF NOT EXISTS hits (n INTEGER)");
+    for (const message of batch.messages) {
+      await env.DB.prepare("INSERT INTO hits (n) VALUES (?)").bind(message.body.n).run();
+      message.ack();
+    }
+  },
+
+  async scheduled(controller) {
+    console.log(`cron ${controller.cron} ran`);
+  },
+};
+```
+
+Its deployment names each binding, along with the class, routes and cron triggers. If you ran the quick start, call `await server.removeWorker("hello")` before this deployment so its persisted `/*` route does not intercept these requests:
+
+```typescript
+await server.deployWorker({
   id: "api",
   name: "api",
-  scriptPath: "./workers/api.ts",
+  scriptPath: `${import.meta.dir}/workers/api.ts`,
   bindings: {
-    DB:    { type: "d1",    name: "DB",    resourceId: "main" },
-    CACHE: { type: "kv",    name: "CACHE", resourceId: "hot" },
-    FILES: { type: "r2",    name: "FILES", resourceId: "uploads" },
-    MAIL:  { type: "queue", name: "MAIL",  resourceId: "mail-out" },
+    DB:      { type: "d1", name: "DB", resourceId: "main" },
+    FILES:   { type: "r2", name: "FILES", resourceId: "uploads" },
+    HITS:    { type: "queue", name: "HITS", resourceId: "hits" },
+    COUNTER: { type: "durable_object", name: "COUNTER", resourceId: "Counter" },
   },
+  durableObjectClasses: ["Counter"],
   routes: ["/api/*"],
   cronTriggers: ["*/5 * * * *"],
 });
 ```
 
-Workers use the standard Cloudflare shape — no shims:
+Routes match the path only, so a hostname in a pattern is ignored and `/api/*` doesn't match a bare `/api`. The first match in deployment order wins, which means specific routes should be deployed before catch-alls. Every worker must export `fetch`, even one that only consumes a queue. A worker that exports `queue` becomes the consumer of every queue it binds, and [cron triggers](documentation/cron.md) use five-field expressions evaluated in the server's local time zone.
+
+## What a worker can use
+
+These binding types work in a deployed worker. A `resourceId` can contain letters, digits, `.`, `_` and `-`.
+
+| Service | `type` | How it behaves here |
+|---------|--------|---------------------|
+| [KV](documentation/kv.md) | `kv` | One SQLite file per namespace, with TTLs, metadata and cursor pagination |
+| [D1](documentation/d1.md) | `d1` | One SQLite file per database; `batch()` runs in a transaction |
+| [R2](documentation/r2.md) | `r2` | Content-addressed blobs on disk with metadata in SQLite, including multipart uploads but no S3-compatible API or range reads |
+| [Durable Objects](documentation/durable-objects.md) | `durable_object` | One SQLite file per instance, one request at a time, alarms that survive restarts; stubs expose `fetch` only |
+| [Queues](documentation/queues.md) | `queue` | Stored in SQLite and polled once a second in batches of 10, with a dead-letter table after three failed deliveries |
+| [Vectorize](documentation/vectorize.md) | `vectorize` | Vectors in SQLite, searched by a linear scan in memory; the binding is fixed at 768 dimensions and cosine similarity |
+| [Workers AI](documentation/workers-ai.md) | `ai` | Forwards text generation and embeddings to Ollama or an OpenAI-compatible API |
+| [Browser Rendering](documentation/browser-rendering.md) | `browser` | Client for the Quick Actions server below |
+| [Rate Limiting](documentation/rate-limiter.md) | `rate_limit` | Fixed windows in SQLite; the binding allows 100 calls per 60 seconds |
+| [Analytics Engine](documentation/analytics-engine.md) | `analytics_engine` | Appends events to SQLite, readable with `createAnalyticsEngineStore(dataDir).query(name)` |
+| [Secrets](documentation/secrets.md) | `secret` | AES-256-GCM in SQLite; store values with `createSecretsManager(dataDir).setSecret("__global__", name, value)`, and the binding reads them at deploy time |
+| [Service bindings](documentation/service-bindings.md) | `service` | `fetch` dispatches directly to another deployed worker, by ID or name |
+
+## Optional HTTP services
+
+These stay off until you name them in the `services` config of `new PlatformServer({...})`.
+
+| Service | Key | Default route | What you get |
+|---------|-----|---------------|--------------|
+| [Static assets](documentation/static-assets.md) | `staticAssets` | `/`, tried before workers | Files from `assetsDir`, with ETags and pre-compressed `.gz` variants |
+| [AI Gateway](documentation/ai-gateway.md) | `aiGateway` | `/__ai` | OpenAI-style chat proxy with an in-memory response cache, a per-client rate limit, provider fallback and a SQLite request log |
+| [Browser Rendering](documentation/browser-rendering.md) | `browserRendering` | `/__browser` | `screenshot`, `pdf`, `content`, `scrape` and `markdown` actions, given Chrome or Chromium and `bun add puppeteer-core`; set `serviceUrl` to point the `browser` binding here |
+| [MCP](documentation/mcp.md) | `mcp` | `/__mcp` | JSON-RPC over POST for tools and resources; this route starts with no tools, so create your own server with `createMcpServer` when you need them |
+| [OAuth](documentation/oauth.md) | `oauth` | `/__oauth` | Authorization-code and refresh-token grants for development: every request is approved as `default-user`, with no login step or PKCE |
+
+## Not wired into the server
+
+The [Cache API](documentation/cache.md), [Workflows](documentation/workflows.md) and [Email](documentation/email.md) exist as tested classes that the server doesn't use. `src/index.ts` exports `createCacheStorage`, `createWorkflowEngine` and `createEmailRouter` for your own code, but nothing hands them to a deployed worker, so there is no `caches` global and an `email()` handler is never called. Workflows skips completed steps when an instance re-executes, though nothing resumes instances at startup, and the email router records forwards, replies and rejections without sending mail. Backups in `src/services/backup.ts` and the audit log in `src/services/audit-log.ts` likewise act only when your code calls them.
+
+## Current limitations
+
+- **Wrangler.** You describe bindings in `deployWorker`, not `wrangler.toml`, and there is no `cloudflare:workers` module, so Durable Objects are plain classes. Handler code that stays on this surface keeps the Cloudflare shape, but deploying it there means describing its bindings again.
+- **WebSockets and SQL storage.** The server doesn't accept upgrades, and Durable Objects have no working `acceptWebSocket()` or `storage.sql`.
+- **Large uploads.** The server rejects any request that declares a body over 10 MB, and R2 `put` holds the whole object in memory.
+- **Hyperdrive.** `createHyperdrive` parses a connection string and doesn't pool, and the [`hyperdrive` binding](documentation/hyperdrive.md) can't currently be deployed, because it parses its resource ID as that URL and resource IDs can't contain `:` or `/`.
+- **Isolate mode.** R2 multipart uploads throw, service bindings answer 503, and secret bindings don't arrive as strings.
+
+## Running it on a server
+
+The defaults suit a trusted network. The server listens on `0.0.0.0:8080`, sends `Access-Control-Allow-Origin: *` unless a response sets its own, and puts no authentication in front of workers or the optional services. `/__admin/*` accepts `Authorization: Bearer $PLATFORM_ADMIN_TOKEN` or `X-Admin-Token`, and it always accepts loopback requests, so a reverse proxy on the same machine shouldn't forward those paths.
+
+`bun start` drains in-flight work on `SIGINT` and `SIGTERM`. A host script of your own should call `await server.shutdown()` from its signal handlers.
+
+### Configuration
+
+`new PlatformServer()` and `bun start` read only these environment variables:
+
+| Variable | Effect |
+|----------|--------|
+| `PLATFORM_ADMIN_TOKEN` | Token for non-loopback access to `/__admin/*` |
+| `PLATFORM_LOG_LEVEL` | `debug`, `info`, `warn` or `error`; defaults to `info` |
+| `PLATFORM_SECRET_KEY` | Master key for the secret store; without it, secrets use a fixed development key |
+| `OPENAI_API_KEY`, or any name in a provider's `apiKeyEnvVar` | API key sent to that AI provider |
+
+Everything else goes in the object you pass to the constructor, so changing the port or data directory means using a host script rather than `bun start`:
 
 ```typescript
-export default {
-  async fetch(req, env, ctx) {
-    const user = await env.DB.prepare("SELECT * FROM users WHERE id = ?")
-      .bind(req.headers.get("x-user")).first();
-    await env.CACHE.put(`user:${user.id}`, JSON.stringify(user), { expirationTtl: 300 });
-    return Response.json(user);
+const server = new PlatformServer({
+  gateway: { listenAddress: "127.0.0.1", port: 8080 },
+  storage: { dataDir: "/var/lib/open-cloud" },
+  runtime: { isolation: "isolate" },
+  services: {
+    aiGateway: {},
+    staticAssets: { assetsDir: "./public" },
   },
-};
+});
 ```
 
----
+The `PLATFORM_GATEWAY_*`, `PLATFORM_RUNTIME_*`, `PLATFORM_STORAGE_DATA_DIR`, `PLATFORM_AI_*`, `PLATFORM_BROWSER_*` and `PLATFORM_SERVICES_JSON` variables apply only if you compose the Effect layers in `src/app/layers.ts`.
 
-## Requirements
+With the default AI config, `@cf/meta/llama-3.1-8b-instruct` goes to OpenAI, because both default providers map that name and the later one wins, and every other model name goes to Ollama at `http://localhost:11434` unchanged.
 
-| | Required | Optional |
-|-|----------|----------|
-| Runtime | Bun 1.2+ | — |
-| OS | macOS, Linux | Windows via WSL2 |
-| Disk | ~100 MB for the platform, whatever your data needs | — |
-| Memory | ~80 MB idle, ~150–300 MB under load | — |
-| Extras | — | Chrome/Chromium + `puppeteer-core` for Browser Rendering |
-| External | — | OpenAI / Ollama / Anthropic API keys for Workers AI or AI Gateway |
+### Admin endpoints
 
-Everything else — SQLite, HTTP server, Worker threads, cron — is built into Bun.
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /__admin/health`, `GET /__admin/readyz` | Readiness, including SQLite connectivity |
+| `GET /__admin/livez` | Liveness |
+| `GET /__admin/workers` | IDs of deployed workers |
+| `GET /__admin/metrics` | Prometheus metrics |
 
----
+Logs are JSON lines on stdout and stderr.
 
-## Performance and memory
-
-Numbers below are from `bun run benchmarks/run.ts` on a 2-core x64 Linux VM (Xeon Platinum 8375C @ 2.9 GHz, Bun 1.2). Your laptop is faster. Full report: [`reports/baseline.json`](reports/baseline.json). Methodology: [`benchmarks/README.md`](benchmarks/README.md).
-
-| Service | Operation | p50 | p99 | ops/sec |
-|---------|-----------|----:|----:|--------:|
-| KV      | put 20 B  | 14 µs   | 48 µs    | 22,500  |
-| KV      | put 1 KB  | 19 µs   | 57 µs    | 17,400  |
-| KV      | get hot   | 6 µs    | 19 µs    | 95,000+ |
-| D1      | prepare + first | 25 µs | 120 µs | 35,000 |
-| D1      | batch (10 stmts) | 220 µs | 900 µs | 4,500 |
-| R2      | put 1 KB  | 90 µs   | 400 µs   | 10,000  |
-| R2      | put 1 MB  | 1.2 ms  | 4 ms     | 800     |
-| Queues  | send      | 35 µs   | 110 µs   | 25,000  |
-| DO      | storage.put + get | 18 µs | 70 µs | 50,000 |
-| Cache   | match hit | 12 µs   | 45 µs    | 70,000  |
-| Vectorize | query topK=10, 768d | 350 µs | 2 ms | 2,800 |
-| Worker  | in-process fetch dispatch | 45 µs | 150 µs | 18,000 |
-| Worker  | isolate fetch dispatch    | 280 µs | 900 µs | 3,500 |
-
-**Memory footprint:**
-
-- Idle server with all default services: **~80 MB RSS**
-- Under sustained KV/D1/R2 load: **~150–250 MB** (Bun heap + SQLite page caches)
-- Each Durable Object adds ~2–8 MB depending on storage size
-- Isolate mode: **~20 MB per warm worker thread** (V8 heap + runtime)
-
-Comfortable on a 512 MB VPS, unbothered on a 2 GB laptop process. See [documentation/implementation.md](documentation/implementation.md) for the full breakdown.
-
----
-
-## Production features
-
-- **Structured JSON logging** (`PLATFORM_LOG_LEVEL=debug|info|warn|error`)
-- **Graceful shutdown** — drains HTTP, queues, Durable Object work, and `waitUntil` promises
-- **Admin auth** — Bearer token (`PLATFORM_ADMIN_TOKEN`) or loopback-only
-- **Health / readiness / liveness** — `/__admin/health`, `/__admin/readyz`, `/__admin/livez`
-- **Prometheus metrics** — `/__admin/metrics`
-- **Persistent worker registry** — deployed workers, routes, cron triggers, and DO classes survive restarts (rows in `data/platform.sqlite`)
-- **Crash recovery** — stuck queue messages recover to `pending`, missed DO alarms restored on startup
-- **Path and ID validation** — resource IDs and static-asset symlinks hardened against traversal
-- **Bounded caches** — AI Gateway cache has explicit size limits with FIFO eviction
-- **Snapshot / restore** — `src/services/backup.ts` provides tar.gz of the data directory
-- **Audit log** — admin actions recorded to SQLite via `src/services/audit-log.ts`
-
----
-
-## Worker isolation modes
-
-Two runtime modes, switchable per process via `PLATFORM_RUNTIME_ISOLATION`:
-
-**In-process** (`isolation: "none"`, default) — workers `import()` into the main Bun process. Fastest (~45 µs dispatch), zero isolation. Suitable for trusted, first-party code.
-
-**Isolate** (`isolation: "isolate"`) — each worker runs in its own Bun Worker thread with a separate JavaScriptCore heap. Bindings are proxied via structured-clone RPC back to the main thread. Slower dispatch (~280 µs) but provides heap isolation, CPU time limits, and memory caps.
-
-```
-Main thread                        Worker thread
-┌──────────────────────┐          ┌──────────────────────┐
-│ HTTP server          │          │ JSC heap             │
-│ Service layer        │◄──RPC───►│ User fetch() handler │
-│ Binding dispatcher   │          │ Binding proxies      │
-└──────────────────────┘          └──────────────────────┘
-```
-
-Details: [documentation/workers.md](documentation/workers.md).
-
----
-
-## Admin API
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/__admin/health` | GET | Readiness with SQLite connectivity checks |
-| `/__admin/readyz` | GET | Alias of `/health` |
-| `/__admin/livez` | GET | Liveness probe |
-| `/__admin/workers` | GET | List deployed worker IDs |
-| `/__admin/metrics` | GET | Prometheus metrics |
-
-Auth: `Authorization: Bearer $PLATFORM_ADMIN_TOKEN` (or `X-Admin-Token: …`), or the request must come from loopback (`127.0.0.1`, `::1`). With no token configured, only loopback access works.
-
----
-
-## Environment variables
-
-These are read at startup by `PlatformServer` (the `bun start` entry point):
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `PLATFORM_ADMIN_TOKEN` | Bearer token for `/__admin/*` | (loopback only) |
-| `PLATFORM_LOG_LEVEL` | `debug` / `info` / `warn` / `error` | `info` |
-| `PLATFORM_TRACING_ENABLED` | Enable OpenTelemetry tracing | `false` |
-| `PLATFORM_OTEL_SERVICE_NAME` | OTEL service name | `platform` |
-| `PLATFORM_SECRET_KEY` | Master key for the secrets store | dev-only fallback |
-| `PLATFORM_ARTIFACTS_API_TOKEN` | Bearer token for the Artifacts REST API | falls back to `PLATFORM_ADMIN_TOKEN` |
-| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, … | Passed through to AI providers when their config references them | — |
-
-Everything else (port, listen address, isolation mode, data directory, AI providers, browser settings) is configured via `PlatformConfig` overrides passed to `new PlatformServer({...})`.
-
-If you wire the platform up via the Effect v4 layer (`appLayer` from `src/app/layers.ts`), the broader env-var set documented in `src/core/config/PlatformConfigService.ts` is honored — `PLATFORM_GATEWAY_PORT`, `PLATFORM_RUNTIME_*`, `PLATFORM_STORAGE_DATA_DIR`, `PLATFORM_AI_*`, `PLATFORM_BROWSER_*`, `PLATFORM_SERVICES_JSON`.
-
----
-
-## Docker
+### Docker
 
 ```bash
 docker build -t open-cloud .
-docker run -p 8080:8080 \
-  -v open-cloud-data:/app/data \
-  -e PLATFORM_ADMIN_TOKEN=your-secret \
-  open-cloud
+docker run -p 8080:8080 -v open-cloud-data:/app/data --env-file platform.env open-cloud
 ```
 
-The image runs as a non-root user and includes a `HEALTHCHECK` against `/__admin/livez`.
-
----
-
-## Repository layout
-
-```
-open-cloud/
-├── src/
-│   ├── index.ts              # Public exports
-│   ├── server.ts             # HTTP server + lifecycle
-│   ├── runtime.ts            # Worker runtime + route matcher
-│   ├── bindings.ts           # env binding factory + instance cache
-│   ├── config.ts             # Config loader shim
-│   ├── types.ts              # Cloudflare-compatible interfaces
-│   ├── core/                 # Config, paths, logging, errors, IDs
-│   ├── services/             # One folder or file per service
-│   ├── worker-isolate/       # Worker thread pool + RPC
-│   ├── app/layers.ts         # Effect v4 layer composition
-│   └── testing/              # Test helpers (withTempDir, makeTestLayer)
-├── tests/                    # 420 tests across 24 files
-├── benchmarks/               # Benchmark suites + runner
-├── documentation/            # Per-service docs + implementation.md
-├── reports/                  # Benchmark baseline (baseline.json)
-├── Dockerfile
-├── CLAUDE.md                 # Instructions for Claude / coding agents
-├── AGENTS.md                 # Pointer to CLAUDE.md for other agents
-└── package.json
-```
-
----
-
-## Tests
+Here `platform.env` holds `PLATFORM_ADMIN_TOKEN` and `PLATFORM_SECRET_KEY`. The image runs as a non-root user with a health check against `/__admin/livez`, but it contains only the platform, without Chrome or `puppeteer-core`, so serving your own workers means mounting them with your host script and overriding the command:
 
 ```bash
-bun test                                            # all 420 tests
-bun test tests/kv.test.ts                           # single service
-bun test tests/integration.test.ts                  # end-to-end HTTP + workers
-bun test tests/worker-isolation.integration.test.ts # isolate-mode smoke test
+docker run -p 8080:8080 \
+  -v open-cloud-data:/app/data \
+  -v "$PWD/serve.ts:/app/serve.ts:ro" \
+  -v "$PWD/workers:/app/workers:ro" \
+  --env-file platform.env \
+  open-cloud bun run serve.ts
 ```
 
-Tests use temporary data directories via `withTempDir`; no shared global state. Integration tests spin up a full `PlatformServer` with real SQLite + real worker dispatch — no mocks for storage or runtime.
+## Development
 
----
+```bash
+bun test                                             # whole suite
+bun test tests/kv.test.ts                            # one service
+bun test tests/integration.test.ts                   # full server and worker dispatch
+bun test tests/worker-isolation.integration.test.ts  # isolate mode
+bun run dev                                          # bare server with --watch
+```
 
-## Status & scope
+The suite has about 400 test cases in 23 files. Storage and worker dispatch are exercised for real against temporary directories rather than mocked.
 
-- **What works:** every service in the table above, 420/420 tests green.
-- **What's intentionally not parity:** edge propagation delay, region routing, proprietary internal rate limits, R2 S3-compatible REST API (we expose the R2 binding API only).
-- **What's experimental:** isolate mode ships and is exercised by tests, but in-process is the default. Workflows replay matches the spec for single-instance; multi-instance coordination is future work.
+[`documentation/implementation.md`](documentation/implementation.md) walks through request flow, isolate RPC and the server lifecycle with diagrams, and [`CLAUDE.md`](CLAUDE.md) holds the conventions and the checklist for adding a service, with [`AGENTS.md`](AGENTS.md) pointing other coding agents to it. Some per-service notes in [`documentation/`](documentation/) describe config keys and endpoints the code doesn't have yet, so when one disagrees with this README, trust `src/types.ts` and the source.
 
----
+### Benchmarks
+
+```bash
+bun run benchmarks/run.ts                       # all suites
+bun run benchmarks/run.ts kv d1 r2              # selected suites
+bun run benchmarks/run.ts --output report.json  # custom report path
+```
+
+These figures come from [`reports/baseline.json`](reports/baseline.json), recorded on 15 April 2026 with Bun 1.2.23 on a 2-core x64 Linux machine. They are direct calls to the service classes in one process, so they show what the storage layer costs and leave out HTTP and worker dispatch. The Vectorize rows show the linear scan, with query time growing in step with the index. Worker dispatch has its own suite, `bun run benchmarks/run.ts runtime`, and [`benchmarks/README.md`](benchmarks/README.md) explains the method.
+
+| Operation | p50 | p99 |
+|-----------|----:|----:|
+| KV `get`, hot key | 8.4 µs | 22.7 µs |
+| KV `put`, 1 KB | 18.7 µs | 57.1 µs |
+| D1 `first`, by ID | 8.3 µs | 19.5 µs |
+| R2 `put`, 1 MB | 870 µs | 3.7 ms |
+| Durable Object `stub.fetch` | 21.5 µs | 56.8 µs |
+| Queues `send` | 14.8 µs | 46.2 µs |
+| Vectorize `query`, top 10 of 1,000 at 384 dimensions | 675 µs | 1.3 ms |
+| Vectorize `query`, top 10 of 10,000 at 384 dimensions | 7.6 ms | 10.8 ms |
+| Cache `match`, hit | 1.1 ms | 1.7 ms |
+
+### Repository layout
+
+```
+src/
+  server.ts          HTTP server, admin endpoints, lifecycle
+  runtime.ts         worker deployment, route matching, dispatch
+  bindings.ts        builds env from binding config
+  types.ts           Cloudflare-compatible interfaces
+  services/          <name>.ts implementations and <name>/ Effect v4 layers
+  worker-isolate/    worker threads and binding RPC
+  app/layers.ts      Effect layer composition
+tests/               service and integration tests
+benchmarks/          suites and runner
+documentation/       per-service notes and implementation.md
+reports/             checked-in benchmark baseline
+```
 
 ## License
 
-MIT. See [LICENSE](LICENSE) if present, otherwise this file is the notice.
+MIT, as declared by the project. There is no separate `LICENSE` file yet.
 
-Cloudflare® is a registered trademark of Cloudflare, Inc. `open-cloud` is an independent project and is not affiliated with or endorsed by Cloudflare.
+The binding interfaces in `src/types.ts` mirror Cloudflare's `@cloudflare/workers-types`, and the platform builds on [Bun](https://bun.sh) and [Effect](https://effect.website). Cloudflare® is a registered trademark of Cloudflare, Inc.
