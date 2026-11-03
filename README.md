@@ -286,6 +286,11 @@ documentation/       per-service notes and implementation.md
 reports/             checked-in benchmark baseline
 ```
 
+## Project background
+
+- [open-cloud project overview](https://chabot.dev/projects/#open-cloud) on Chris Chabot’s site.
+- [Cloudflare Workers without leaving the laptop](https://chabot.dev/blog/cloudflare-local-bindings/): running Worker bindings together in one local process.
+
 ## License
 
 MIT, as declared by the project. There is no separate `LICENSE` file yet.
